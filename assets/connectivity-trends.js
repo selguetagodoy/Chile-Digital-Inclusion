@@ -20,9 +20,11 @@ const chart=(id,rows,series,options={})=>{
  svg.append('g').attr('transform','translate('+m.left+',0)').call(d3.axisLeft(y).ticks(4).tickFormat(axisNumber).tickSize(0).tickPadding(8)).call(g=>g.select('.domain').remove());
  const quarterly=/Q[1-4]$/i.test(rows[0].period);
  const candidates=rows.filter((r,i)=>i===0||i===rows.length-1||(quarterly?i%4===0:r.period.endsWith('-01'))).map(r=>r.period);
+ // One tick per rendered label, with explicit spacing and preference for the latest period.
+ const unique=[...new Map(candidates.map(t=>[periodLabel(t),t])).values()];
  const ticks=[];
- for(const t of candidates){if(!ticks.length||x(t)-x(ticks.at(-1))>=52){ticks.push(t);}else if(t===rows.at(-1).period&&ticks.length>1){ticks[ticks.length-1]=t;}}
- svg.append('g').attr('transform','translate(0,'+(H-m.bottom)+')').call(d3.axisBottom(x).tickValues(ticks).tickFormat(periodLabel).tickSize(0).tickPadding(10));
+ for(const t of unique){if(!ticks.length||x(t)-x(ticks.at(-1))>=52){ticks.push(t);}else if(t===rows.at(-1).period&&ticks.length>1){ticks[ticks.length-1]=t;}}
+ svg.append('g').attr('class','chart-x-axis').attr('transform','translate(0,'+(H-m.bottom)+')').call(d3.axisBottom(x).tickValues(ticks).tickFormat(periodLabel).tickSize(0).tickPadding(10));
  if(options.cross&&x(options.cross)!==undefined){svg.append('line').attr('x1',x(options.cross)).attr('x2',x(options.cross)).attr('y1',m.top).attr('y2',H-m.bottom).attr('stroke','#a8432b').attr('stroke-dasharray','4 4');svg.append('text').attr('x',Math.min(W-m.right,x(options.cross))).attr('y',29).attr('text-anchor','end').attr('fill','#a8432b').attr('font-size',10).text('Cruce 5G / 4G');}
  series.forEach((s,i)=>{
  const valid=r=>finite(r[s.key]);const pts=rows.filter(valid);if(!pts.length)return;
