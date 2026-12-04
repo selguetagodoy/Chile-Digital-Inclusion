@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Conectividad e infraestructura digital en Chile | TechScope Chile</title>
   <meta name="description" content="Observatorio comunal de inclusión digital en Chile con Censo 2024, SUBTEL, CASEN, infraestructura móvil y Ookla Open Data.">
+  <link rel="canonical" href="https://selguetagodoy.github.io/techscope-chile/conectividad/">
   <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="assets/dashboard.css?v=20261203-comparison2">
-<style>#map{height:560px;min-height:0;max-height:560px;position:relative;overflow:hidden;isolation:isolate}@media(max-width:720px){#map{height:460px;min-height:0;max-height:460px}}</style>
+  <link rel="stylesheet" href="assets/dashboard.css?v=20261204-audit">
+<style>#map{height:640px;min-height:0;max-height:640px;position:relative;overflow:hidden;isolation:isolate}@media(max-width:720px){#map{height:520px;min-height:0;max-height:520px}}</style>
 </head>
 <body>
   <header class="hero">
@@ -19,9 +21,10 @@
       <p>Una lectura territorial de la brecha digital que separa acceso, tipo de conexión, equipamiento, contexto social, presencia observable de redes móviles y desempeño de red. La unidad principal de esta vista son las 346 comunas de Chile.</p>
     </div>
   </header>
+  <aside class="legacy-notice" data-legacy-only role="note"><p><strong>Este visualizador se publica ahora dentro de TechScope Chile.</strong> La versión mantenida, con hallazgos actualizados y centro de datos, está en <a href="https://selguetagodoy.github.io/techscope-chile/conectividad/">TechScope Chile · Conectividad e infraestructura digital</a>. Esta página se conserva para referencias académicas; los datos, versiones y DOI siguen en <a href="https://github.com/selguetagodoy/Chile-Digital-Inclusion">el repositorio científico</a>.</p></aside>
 
   <main>
-    <nav class="dashboard-nav" aria-label="Secciones del observatorio"><a href="#panorama">Panorama 5G</a><a href="#explorar">Mapa y rankings</a><a href="#contexto">Otros indicadores</a><a href="data/ookla/territorial/chile_2026q3_communes.csv" download>Datos comunales CSV</a><a href="https://github.com/selguetagodoy/Chile-Digital-Inclusion">Repositorio y metodología</a></nav>
+    <nav class="dashboard-nav" aria-label="Secciones del observatorio"><a href="#panorama">Panorama</a><a href="#hallazgos">Hallazgos</a><a href="#explorar">Mapa y rankings</a><a href="#territorial-comparison">Comparador</a><a href="#contexto">Brechas y contexto</a><a href="#datos-abiertos">Datos abiertos</a><a href="https://github.com/selguetagodoy/Chile-Digital-Inclusion">Repositorio y metodología</a></nav>
     <section id="panorama" aria-labelledby="panorama-title">
       <div class="section-heading"><div><p class="eyebrow dark">Panorama nacional · septiembre 2026 / Ookla Q3</p><h2 id="panorama-title">La transición hacia el 5G</h2></div><p>Adopción tecnológica y desempeño observado: dos dimensiones distintas de la conectividad.</p></div>
       <div class="kpis lead-kpis">
@@ -33,18 +36,18 @@
       <div class="trend-grid">
         <article class="panel trend-panel"><div class="panel-header"><h2>4G y 5G: evolución mensual</h2><p>Conexiones, millones · SUBTEL</p></div><div id="trend-adoption" class="trend-chart">Cargando serie…</div><p class="trend-note" id="crossover-note"></p><a class="trend-link" href="data/subtel_sector_series/mobile_4g_5g_convergence_monthly.csv" download>Descargar serie mensual CSV</a></article>
         <article class="panel trend-panel"><div class="panel-header"><h2>Calidad de conexión observada</h2><label for="trend-metric">Métrica de Internet móvil</label><select id="trend-metric"><option value="download_mbps_test_weighted">Descarga (Mbps)</option><option value="upload_mbps_test_weighted">Subida (Mbps)</option><option value="latency_ms_test_weighted">Latencia (ms)</option></select></div><div id="trend-quality" class="trend-chart">Cargando serie…</div><p class="trend-note">Ookla: media de tiles ponderada por tests; todas las tecnologías móviles, no solo 5G.</p><a class="trend-link" href="data/ookla/chile_2024q1_2026q3_longitudinal.csv" download>Descargar serie trimestral CSV</a></article>
+        <article class="panel trend-panel trend-wide"><div class="panel-header"><h2>Participación por tecnología móvil</h2><p>Porcentaje de conexiones móviles 2G–5G · SUBTEL · desde diciembre 2019</p></div><div id="trend-share" class="trend-chart">Cargando serie…</div><p class="trend-note">Participación sobre conexiones móviles de todas las tecnologías. Una conexión no equivale a una persona: una persona puede tener varias SIM o dispositivos.</p><a class="trend-link" href="data/subtel_sector_series/mobile_connections_by_technology_monthly.csv" download>Descargar serie por tecnología CSV</a></article>
       </div>
     </section>
-    <section class="insight-strip" aria-label="Claves del corte septiembre 2026">
-      <article><h3>Adopción móvil</h3><p>El 5G supera al 4G por 61.914 conexiones en septiembre de 2026. <a href="data/subtel_sector_series/mobile_4g_5g_convergence_monthly.csv">Serie SUBTEL</a>.</p></article>
-      <article><h3>Calidad observada</h3><p>La velocidad de descarga móvil y la adopción 5G son indicadores distintos. Ookla mide todas las tecnologías móviles donde hubo tests, no cobertura 5G.</p></article>
-      <article><h3>Brecha territorial</h3><p>La estimación SUBTEL de internet fija para hogares urbanos supera a la rural por 50,8 puntos porcentuales. <a href="data/subtel_sector_2026/sector_snapshot_2026q3.csv">Datos sectoriales</a>.</p></article>
+    <section id="hallazgos" class="insights" aria-labelledby="insights-title">
+      <div class="section-heading"><div><p class="eyebrow dark">Hallazgos verificables</p><h2 id="insights-title">Qué muestran los datos del último corte</h2></div><p>Cada hallazgo indica cifra, período, fuente y limitación. Se recalculan automáticamente cuando ingresan nuevas series.</p></div>
+      <div class="insight-grid" id="insight-grid"><article class="insight"><h3>Adopción móvil</h3><p id="insight-fallback-5g">Cargando la serie mensual SUBTEL…</p></article></div>
     </section>
-    <div id="explorar" class="section-heading"><div><p class="eyebrow dark">Explorador territorial</p><h2>Compara las comunas de Chile</h2></div><p>Selecciona una métrica, período y región. Los datos ausentes se muestran como N/D; los registros 5G son de marzo de 2025.</p></div>
+    <div id="explorar" class="section-heading"><div><p class="eyebrow dark">Explorador territorial</p><h2>Compara las comunas de Chile</h2></div><p>Mapa, ranking, ficha y comparador usan el mismo indicador, período y filtro de muestra. La leyenda distingue sin información, valor cero, muestra insuficiente y fuera de filtro. Los registros 4G/5G son de marzo de 2025.</p></div>
     <div class="quick-actions" aria-label="Accesos rápidos"><button type="button" data-metric="ookla_mobile_download_mbps_2026q3">Velocidad móvil</button><button type="button" data-metric="mobile_5g_operators_present_2025m03">Registros 5G · mar 2025</button><button type="button" data-metric="ookla_fixed_download_mbps_2026q3">Velocidad fija</button><button type="button" data-metric="hogares_sin_internet_pct">Brecha de acceso</button></div>
     <div class="toolbar">
       <div class="toolbar-group">
-        <div>
+        <div class="field-wide">
           <label for="indicator">Indicador del mapa</label>
           <select id="indicator"></select>
         </div>
@@ -53,13 +56,15 @@
           <input id="commune-search" type="search" list="communes-list" placeholder="Ej. Alto Biobío"><datalist id="communes-list"></datalist>
         </div>
         <div><label for="region-filter">Región</label><select id="region-filter"><option value="">Todo Chile</option></select></div>
+        <div><label for="view-filter">Encuadre del mapa</label><select id="view-filter"></select></div>
+        <div><label for="scale-mode">Escala de color</label><select id="scale-mode"><option value="quantile">Quintiles comunales</option><option value="continuous">Continua (mín.–máx.)</option></select></div>
         <div><label for="quarter-filter">Trimestre Ookla</label><select id="quarter-filter"><option value="2026q3">Q3 2026</option><option value="2026q2">Q2 2026</option><option value="2026q1">Q1 2026</option></select></div>
-        <div><label for="tests-filter">Mínimo de tests (Ookla)</label><select id="tests-filter"><option value="0">Sin mínimo adicional</option><option value="30">30 tests</option><option value="100">100 tests</option><option value="300">300 tests</option></select></div>
+        <div><label for="tests-filter">Mínimo de tests (Ookla)</label><select id="tests-filter"><option value="0">Sin mínimo</option><option value="30" selected>30 tests (recomendado)</option><option value="100">100 tests</option><option value="300">300 tests</option></select></div>
         <div><label for="rank-order">Orden del ranking</label><select id="rank-order"><option value="concern">Mayor brecha</option><option value="desc">Mayor valor</option><option value="asc">Menor valor</option></select></div>
         <div><label for="rank-limit">Mostrar</label><select id="rank-limit"><option value="15">15 comunas</option><option value="50">50 comunas</option><option value="all">Todas</option></select></div>
-        <div class="export-control"><button id="export-filtered" type="button">Descargar CSV filtrado</button></div>
+        <div class="export-control"><button id="export-filtered" type="button">Descargar CSV filtrado</button><button id="copy-link" type="button" class="secondary">Copiar enlace a esta vista</button></div>
       </div>
-      <p id="filter-status" class="status" aria-live="polite"></p><div class="status" id="data-status">Cargando datos…</div>
+      <p id="filter-status" class="status" aria-live="polite"></p><p id="share-status" class="status" aria-live="polite"></p><div class="status" id="data-status">Cargando datos…</div>
     </div>
 
     <section class="workspace">
@@ -78,8 +83,9 @@
         </div>
         <div class="ranking">
           <table>
+            <caption class="sr-only">Ranking comunal del indicador seleccionado</caption>
             <thead>
-              <tr><th>#</th><th>Comuna</th><th style="text-align:right">Valor</th></tr>
+              <tr><th scope="col">#</th><th scope="col">Comuna</th><th scope="col" style="text-align:right">Valor</th></tr>
             </thead>
             <tbody id="ranking-body"></tbody>
           </table>
@@ -95,19 +101,19 @@
     <div class="section-heading" id="contexto"><div><p class="eyebrow dark">Contexto de inclusión digital</p><h2>Acceso, hogares y mercado</h2></div></div>
     <section class="kpis" aria-label="Indicadores nacionales agregados">
       <article class="card">
-        <div class="label">Hogares observados</div>
+        <div class="label">Hogares en la capa comunal</div>
         <div class="value" id="kpi-households">—</div>
-        <div class="note">Suma comunal del maestro público</div>
+        <div class="note">Suma de 346 comunas (capa Atlas). El INE informa 6.596.527 hogares censados; la diferencia se documenta en la metodología</div>
       </article>
       <article class="card">
         <div class="label">Hogares sin Internet</div>
         <div class="value" id="kpi-disconnected">—</div>
-        <div class="note">Volumen y tasa sobre hogares válidos</div>
+        <div class="note">Volumen y tasa sobre hogares con respuesta válida</div>
       </article>
       <article class="card">
         <div class="label">Internet fija</div>
         <div class="value" id="kpi-fixed">—</div>
-        <div class="note">Hogares con acceso fijo / hogares totales</div>
+        <div class="note">Hogares con acceso fijo / hogares totales (Censo)</div>
       </article>
       <article class="card">
         <div class="label">Computador</div>
@@ -169,7 +175,7 @@
           </select>
         </div>
       </div>
-      <div class="finance-scroll">
+      <div class="finance-scroll" tabindex="0" role="region" aria-label="Resultados financieros (desplazable)">
         <table>
           <thead>
             <tr>
@@ -215,14 +221,39 @@
       </div>
     </section>
 
+    <section id="datos-abiertos" class="panel open-data" aria-labelledby="open-data-title">
+      <div class="panel-header"><h2 id="open-data-title">Centro de datos abiertos</h2><p>Archivos publicados con esta vista. CSV en UTF-8, una fila por comuna o período, con códigos territoriales oficiales (CUT). Cita la versión con DOI cuando corresponda.</p></div>
+      <div class="open-data-grid">
+        <div><h3>Bases comunales</h3><ul>
+          <li><a href="data/communal_master/chile_digital_inclusion_communes_2026_integrated.csv" download>Maestro comunal integrado</a> <small>346 comunas · 145 variables</small></li>
+          <li><a href="data/communal_master/chile_digital_inclusion_communes_2026.csv" download>Maestro comunal base</a> <small>346 comunas · variables estructurales</small></li>
+          <li><a href="data/ookla/territorial/chile_2026q3_communes.csv" download>Ookla por comuna · Q3 2026</a> <small>Tiles asignados por centroide</small></li>
+          <li><a href="data/ookla/territorial/chile_2026q3_regions.csv" download>Ookla por región · Q3 2026</a> <small>16 regiones</small></li>
+          <li><a href="data/metadata/communal_master_dictionary.csv" download>Diccionario de variables</a> <small>Fuente, unidad, denominador y advertencias</small></li>
+        </ul></div>
+        <div><h3>Series nacionales</h3><ul>
+          <li><a href="data/subtel_sector_series/mobile_connections_by_technology_monthly.csv" download>Conexiones móviles por tecnología</a> <small>SUBTEL · mensual desde 2009</small></li>
+          <li><a href="data/subtel_sector_series/mobile_4g_5g_convergence_monthly.csv" download>Convergencia 4G–5G</a> <small>SUBTEL · mensual</small></li>
+          <li><a href="data/subtel_sector_2026/sector_snapshot_2026q3.csv" download>Indicadores sectoriales · sep 2026</a> <small>Con URL de cada archivo oficial</small></li>
+          <li><a href="data/ookla/chile_2024q1_2026q3_longitudinal.csv" download>Ookla nacional trimestral</a> <small>Fijo y móvil · 2024–2026</small></li>
+        </ul></div>
+        <div><h3>Trazabilidad y citas</h3><ul>
+          <li><a href="data/subtel_sector_series/source_manifest_2026_09.csv" download>Manifiesto de fuentes SUBTEL</a> <small>URL oficial y SHA-256</small></li>
+          <li><a href="geo/geometry_coverage.csv" download>Cobertura cartográfica</a> <small>345 polígonos; Antártica sin geometría</small></li>
+          <li><a href="https://doi.org/10.5281/zenodo.22921190">DOI del conjunto de datos (Zenodo)</a> <small>Concepto; versión v0.1.0 citable</small></li>
+          <li><a href="https://github.com/selguetagodoy/Chile-Digital-Inclusion">Repositorio, scripts y metodología</a> <small>Pipelines reproducibles</small></li>
+        </ul></div>
+      </div>
+    </section>
+
     <p class="footer-note">
       Fuentes principales: Censo de Población y Vivienda 2024, CASEN 2024, Encuestas de Acceso y Usos de Internet de SUBTEL —incluido uso diario por edad 2025—, estadísticas sectoriales SUBTEL, Mineduc y Ookla Open Data. Los indicadores provienen de universos estadísticos distintos y no deben interpretarse como equivalentes. Ookla representa desempeño observado donde existieron tests. Los registros 4G/5G no son torres únicas. RedAcceso representa trazados regulatorios públicos y no disponibilidad comercial o cobertura de hogares. Aulas Conectadas representa selección administrativa de establecimientos y no conectividad domiciliaria de estudiantes. La dependencia móvil es una proxy operacional del proyecto, no una categoría oficial del Censo. El repositorio público no incluye el Índice de Vulnerabilidad Digital completo ni ponderadores propietarios.
     </p>
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-  <script src="assets/dashboard.js?v=20261203-comparison2"></script>
-  <script src="assets/connectivity-trends.js?v=20261203"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="assets/dashboard.js?v=20261204-audit"></script>
+  <script src="assets/connectivity-trends.js?v=20261204-audit"></script>
 </body>
 </html>

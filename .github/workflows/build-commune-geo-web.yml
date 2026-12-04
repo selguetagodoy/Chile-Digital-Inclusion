@@ -1,0 +1,43 @@
+name: Build web-optimized commune geography
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'geo/chile_communes.geojson'
+      - 'scripts/build_commune_geo_web.py'
+      - '.github/workflows/build-commune-geo-web.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: main-writers
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Simplify geometry (topology preserved, codes validated)
+        run: python scripts/build_commune_geo_web.py
+      - name: Commit web geometry
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add geo/chile_communes_web.geojson
+          if git diff --cached --quiet; then
+            echo 'No web geometry changes to commit'
+          else
+            git commit -m 'Update web-optimized communal GeoJSON'
+            git pull --rebase origin main
+            git push
+          fi
