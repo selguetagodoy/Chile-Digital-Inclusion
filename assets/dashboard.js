@@ -616,6 +616,40 @@ function renderComparisonVisual(rows,vals,ref,spec){
     const value=document.createElement('strong');value.textContent=formatValue(d.value,spec);line.append(label,track,value);el.append(line);
   }
   const key=document.createElement('p');key.className='compare-plot-key';key.textContent='Línea discontinua: referencia Chile. Eje desde '+formatValue(lo,spec)+' hasta '+formatValue(hi,spec)+'.';el.append(key);
+  renderComparisonHistory(el,rows,spec);
+}
+
+function renderComparisonHistory(el,rows,spec){
+  if(!selectedIndicator.startsWith('ookla_'))return;
+  const base=selectedIndicator.replace(/\d{4}q[1-4]$/,'');
+  const periods=Object.keys(master[0]||{}).filter(k=>k.startsWith(base)&&/^\d{4}q[1-4]$/.test(k.slice(base.length))).map(k=>k.slice(base.length)).sort();
+  if(periods.length<2)return;
+  const series=rows.map((row,i)=>({name:row.comuna_nombre,color:['#087e78','#49738c','#a8432b'][i],values:periods.map(p=>sampleValue(row,base+p))}));
+  const refs=periods.map(p=>referenceValue(master,base+p));
+  series.push({name:'Referencia Chile',color:'#101d30',dash:true,values:refs.map(r=>r.value)});
+  const values=series.flatMap(s=>s.values).filter(v=>v!==null&&Number.isFinite(v));
+  if(!values.length)return;
+  const box=document.createElement('section');box.className='compare-history';
+  const heading=document.createElement('h3');heading.textContent='Trayectoria trimestral';box.append(heading);
+  const note=document.createElement('p');note.textContent='Mismo indicador y mínimo de tests ('+document.getElementById('tests-filter').value+'). Cada trimestre tiene su propio universo de comunas elegibles; los segmentos ausentes no se interpolan.';box.append(note);
+  const legend=document.createElement('div');legend.className='history-legend';
+  for(const s of series){const item=document.createElement('span'),mark=document.createElement('i');mark.style.borderTop='3px '+(s.dash?'dashed':'solid')+' '+s.color;item.append(mark,document.createTextNode(s.name));legend.append(item);}box.append(legend);
+  const W=Math.max(280,Math.min(850,el.clientWidth-40)),H=245,m={left:46,right:20,top:14,bottom:36};
+  const x=d3.scalePoint().domain(periods).range([m.left,W-m.right]),y=d3.scaleLinear().domain([Math.min(0,...values),Math.max(...values,1)]).nice().range([H-m.bottom,m.top]);
+  const svg=d3.select(box).append('svg').attr('viewBox','0 0 '+W+' '+H).attr('role','img').attr('aria-label','Trayectoria trimestral de '+series.map(s=>s.name).join(', '));
+  svg.append('g').attr('transform','translate('+m.left+',0)').call(d3.axisLeft(y).ticks(4).tickSize(-(W-m.left-m.right)).tickFormat(v=>Number(v).toLocaleString('es-CL'))).call(g=>g.select('.domain').remove()).call(g=>g.selectAll('line').attr('stroke','#cdd9d5'));
+  const tickPeriods=periods.filter((p,i)=>i===0||i===periods.length-1||i%Math.max(1,Math.ceil(periods.length/4))===0);
+  svg.append('g').attr('transform','translate(0,'+(H-m.bottom)+')').call(d3.axisBottom(x).tickValues(tickPeriods).tickFormat(p=>p.slice(-1)+'T '+p.slice(2,4)).tickSize(0).tickPadding(10));
+  for(const s of series){
+    const data=periods.map((p,i)=>({p,v:s.values[i]}));
+    svg.append('path').datum(data).attr('fill','none').attr('stroke',s.color).attr('stroke-width',2.5).attr('stroke-dasharray',s.dash?'5 4':null).attr('d',d3.line().defined(d=>d.v!==null).x(d=>x(d.p)).y(d=>y(d.v)));
+    svg.selectAll(null).data(data.filter(d=>d.v!==null)).enter().append('circle').attr('cx',d=>x(d.p)).attr('cy',d=>y(d.v)).attr('r',3.5).attr('fill',s.color).append('title').text(d=>s.name+' · '+d.p+' · '+formatValue(d.v,spec));
+  }
+  const detail=document.createElement('details');detail.className='chart-data';const summary=document.createElement('summary');summary.textContent='Consultar trayectoria y universo por trimestre';detail.append(summary);
+  const table=document.createElement('table');const head=table.createTHead().insertRow();
+  for(const name of ['Trimestre',...series.map(s=>s.name),'Comunas ref.']){const th=document.createElement('th');th.scope='col';th.textContent=name;head.append(th);}
+  const body=table.createTBody();periods.forEach((p,i)=>{const tr=body.insertRow();for(const v of [p,...series.map(s=>formatValue(s.values[i],spec)),String(refs[i].n)])tr.insertCell().textContent=v;});
+  const wrap=document.createElement('div');wrap.className='chart-data-scroll';wrap.append(table);detail.append(wrap);box.append(detail);el.append(box);
 }
 
 function setupSearch() {
