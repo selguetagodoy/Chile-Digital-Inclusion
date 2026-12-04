@@ -347,7 +347,7 @@ def build_mobile_traffic_plan(wb):
     return rows
 
 
-def comparison_rows(domain: str, metric: str, data: list[dict], entity_key: str, value_key: str, periods=(('2024-06', '2025-06'), ('2025-06', '2026-06'), ('2025-12', '2026-06'))):
+def comparison_rows(domain: str, metric: str, data: list[dict], entity_key: str, value_key: str, periods=(('2024-06', '2025-06'), ('2025-06', '2026-06'), ('2025-12', '2026-06'), ('2025-09', '2026-09'), ('2026-06', '2026-09'))):
     idx = {(r['period'], str(r[entity_key])): r for r in data}
     entities = sorted({str(r[entity_key]) for r in data})
     out = []
@@ -374,7 +374,7 @@ def comparison_rows(domain: str, metric: str, data: list[dict], entity_key: str,
 
 def plan_comparisons(fixed_plan, mobile_plan, mobile_traffic_plan):
     out = []
-    periods = [('2024-06', '2025-06'), ('2025-06', '2026-06'), ('2025-12', '2026-06')]
+    periods = [('2024-06', '2025-06'), ('2025-06', '2026-06'), ('2025-12', '2026-06'), ('2025-09', '2026-09'), ('2026-06', '2026-09')]
     specs = [
         ('fixed_plan', 'connections', fixed_plan, 'postpaid', 'postpaid_connections', 'postpaid_share_pct'),
         ('fixed_plan', 'connections', fixed_plan, 'prepaid', 'prepaid_connections', 'prepaid_share_pct'),

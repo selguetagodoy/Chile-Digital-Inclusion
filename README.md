@@ -40,7 +40,7 @@ La fuente es Censo 2024 y la capa pública integrada utilizada por el Atlas de l
 
 `data/communal_master/chile_digital_inclusion_communes_2026.csv` es la base estructural de 346 comunas y 38 campos públicos.
 
-`data/communal_master/chile_digital_inclusion_communes_2026_integrated.csv` integra desempeño Ookla fijo y móvil de Q1 y Q2 2026, variaciones Q4 2025 → Q1 2026 y Q1 → Q2 2026, registros públicos SUBTEL 4G/5G de marzo de 2025, presencia de capas públicas RedAcceso, Aulas Conectadas 2025 territorializado por RBD y conexiones fijas administrativas SUBTEL a marzo y junio de 2026. Conserva las **346 comunas y contiene 140 variables**.
+`data/communal_master/chile_digital_inclusion_communes_2026_integrated.csv` integra desempeño Ookla fijo y móvil de Q1 y Q2 2026, variaciones Q4 2025 → Q1 2026 y Q1 → Q2 2026, registros públicos SUBTEL 4G/5G de marzo de 2025, presencia de capas públicas RedAcceso, Aulas Conectadas 2025 territorializado por RBD y conexiones fijas administrativas SUBTEL a marzo, junio y septiembre de 2026. Conserva las **346 comunas y contiene 145 variables**.
 
 La versión pública excluye deliberadamente índices internos, scores, segmentaciones y ponderadores propietarios. El archivo es una base observable para mapas, rankings descriptivos y análisis reproducible; no es el Índice de Vulnerabilidad Digital.
 
@@ -395,3 +395,15 @@ Nuevas observaciones de Ookla Open Data publicadas el 9 de octubre de 2026; prom
 | mobile | 90.92 | 20.34 | 36.68 | 137207 |
 
 Datos publicados en data/ookla: resumen Q3, control Q2–Q3, serie 2024Q1–2026Q3, agregados comunales y regionales Q3, comparación territorial y rankings; se conservan todos los archivos históricos Q1 y Q2.
+
+### Actualización de septiembre de 2026 — SUBTEL (publicada el 2 de diciembre de 2026)
+
+La rama main incorpora 4.935.966 conexiones fijas, 22.913.065 móviles (2G–5G), 11.323.267 accesos 5G y 88,4% de fibra. La capa administrativa comunal cubre 345 de 346 comunas, con Antártica sin dato publicado. Las estimaciones de penetración fija de hogares son 70,7% nacional, 77,6% urbana y 26,8% rural. Estos indicadores no sustituyen las mediciones censales ni el índice del Atlas.
+
+- [Resumen sectorial Q3](data/subtel_sector_2026/sector_snapshot_2026q3.csv)
+- [Serie longitudinal](data/subtel_sector_series/sector_core_monthly_long.csv)
+- [Capa comunal septiembre](data/fixed_infrastructure_2026/commune_fixed_connections_2026_09.csv)
+- [Trazabilidad de los cuatro XLSX originales](data/subtel_sector_series/source_manifest_2026_09.csv)
+- [Fuente oficial SUBTEL](https://www.subtel.gob.cl/estudios-y-estadisticas/internet/)
+
+Se mantienen las capas de marzo y junio como cortes históricos; el DOI de la publicación original no se modifica. La columna histórica annual_growth_pct en conexiones fijas reproduce el encabezado de SUBTEL; su valor de septiembre coincide con la variación mensual, por lo que para comparaciones interanuales debe utilizarse el cálculo explícito del snapshot Q3.

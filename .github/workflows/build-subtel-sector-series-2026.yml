@@ -1,10 +1,11 @@
-name: Build SUBTEL sector series through June 2026
+name: Build SUBTEL sector series through September 2026
 
 on:
   push:
     branches: [main]
     paths:
       - 'scripts/build_subtel_sector_series_2026.py'
+      - 'scripts/build_subtel_sector_series_2026_09.py'
       - 'scripts/build_subtel_market_dynamics_2026.py'
       - 'scripts/build_subtel_market_derived_2026.py'
       - 'scripts/build_subtel_annual_june_market_panel.py'
@@ -30,30 +31,23 @@ jobs:
           python-version: '3.12'
       - run: pip install requests openpyxl
       - name: Build normalized core series
-        run: python scripts/build_subtel_sector_series_2026.py
-      - name: Build market dynamics longitudinal series
-        run: python scripts/build_subtel_market_dynamics_2026.py
+        run: python scripts/build_subtel_sector_series_2026_09.py
       - name: Build derived market analytics
         run: python scripts/build_subtel_market_derived_2026.py
-      - name: Build annual June comparison panels
-        run: python scripts/build_subtel_annual_june_market_panel.py
-      - name: Build comparable H1 market dynamics
-        run: python scripts/build_subtel_h1_comparison_2025_2026.py
-      - name: Normalize overlapping fixed periods and QA
-        run: python scripts/qa_normalize_subtel_fixed_periods.py
       - name: Commit normalized sector series
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add \
             data/subtel_sector_series/fixed_connections_monthly.csv \
-            data/subtel_sector_series/fixed_technology_snapshot_2026_06.csv \
+            data/subtel_sector_series/fixed_technology_snapshot_2026_09.csv \
             data/subtel_sector_series/mobile_connections_by_technology_monthly.csv \
             data/subtel_sector_series/mobile_data_traffic_monthly.csv \
             data/subtel_sector_series/fixed_data_traffic_monthly.csv \
             data/subtel_sector_series/sector_core_monthly_long.csv \
             data/subtel_sector_series/sector_core_december_long_2000_2025.csv \
-            data/subtel_sector_series/series_qa.csv \
+            data/subtel_sector_series/series_qa_2026_09.csv \
+            data/subtel_sector_series/source_manifest_2026_09.csv \
             data/subtel_sector_series/fixed_connections_by_plan_monthly.csv \
             data/subtel_sector_series/mobile_connections_by_plan_monthly.csv \
             data/subtel_sector_series/fixed_connections_by_operator_monthly.csv \
@@ -70,15 +64,11 @@ jobs:
             data/subtel_sector_series/fixed_operator_connections_vs_traffic_growth.csv \
             data/subtel_sector_series/satellite_provider_dynamics_monthly.csv \
             data/subtel_sector_series/mobile_4g_5g_convergence_monthly.csv \
-            data/subtel_sector_series/mobile_4g_5g_convergence_summary.csv \
-            data/subtel_sector_series/annual_june_national_market_panel.csv \
-            data/subtel_sector_series/annual_june_mobile_operator_panel.csv \
-            data/subtel_sector_series/annual_june_fixed_operator_panel.csv \
-            data/subtel_sector_series/h1_market_dynamics_2025_2026.csv
+            data/subtel_sector_series/mobile_4g_5g_convergence_summary.csv
           if git diff --cached --quiet; then
             echo 'No normalized sector-series changes'
           else
-            git commit -m 'Publish normalized SUBTEL sector series through June 2026'
+            git commit -m 'Publish normalized SUBTEL sector series through September 2026'
             git pull --rebase origin main
             git push
           fi

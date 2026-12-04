@@ -22,19 +22,24 @@ REQUIRED_CANONICAL = {
     'subtel_segmented_access',
     'subtel_affordability',
     'subtel_sector_2026q2',
+    'subtel_sector_2026q3',
     'subtel_portability_2026q2',
     'subtel_fdt_projects_2026q1',
     'subtel_fdt_project_updates_2026',
     'subtel_network_resilience_2026',
-    'subtel_sector_longitudinal_2026m06',
+    'subtel_sector_longitudinal_2026m09',
     'subtel_oti_fixed_speed_2026m01',
     'subtel_mobile_network_2025m03',
     'subtel_fixed_connections_communal_2026m06',
+    'subtel_fixed_connections_communal_2026m09',
     'subtel_fixed_redacceso_presence',
     'mineduc_aulas_establishments_2025',
     'mineduc_aulas_communal_2025',
     'ookla_national_2026q3',
     'ookla_communal_2026q3',
+    'sector_strategy_official_events_2026',
+    'sector_strategy_operator_bridge_2026',
+    'sector_strategy_resilience_quality_2026',
     'commune_geography',
 }
 
@@ -108,12 +113,14 @@ def main() -> None:
     if unavailable:
         raise RuntimeError(f'Canonical catalog layers unavailable: {unavailable}')
 
-    require_shape(catalog, 'communal_master_2026', 346, 140)
+    require_shape(catalog, 'communal_master_2026', 346, 145)
     require_shape(catalog, 'subtel_internet_use_by_age_2025', 4, 10)
     require_shape(catalog, 'subtel_sector_2026q2', 60, 9)
+    require_shape(catalog, 'subtel_sector_2026q3', 22, 9)
     require_shape(catalog, 'subtel_portability_2026q2', 10, 10)
-    require_shape(catalog, 'subtel_sector_longitudinal_2026m06', 2020, 9)
+    require_shape(catalog, 'subtel_sector_longitudinal_2026m09', 2068, 9)
     require_shape(catalog, 'subtel_fixed_connections_communal_2026m06', 346, 13)
+    require_shape(catalog, 'subtel_fixed_connections_communal_2026m09', 346, 13)
     require_shape(catalog, 'subtel_oti_fixed_speed_2026m01', 16, 9)
     require_shape(catalog, 'subtel_fdt_projects_2026q1', 14, 12)
     require_shape(catalog, 'subtel_fdt_project_updates_2026', 2, 20)

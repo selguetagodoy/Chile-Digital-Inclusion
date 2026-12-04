@@ -82,7 +82,7 @@ def build_mobile_operator_scatter():
     major = {'Entel', 'Grupo Claro-VTR', 'Movistar', 'WOM'}
     conn = {(r['period'], r['operator']): r for r in conn_rows if r['operator'] in major}
     traf = {(r['period'], r['operator']): r for r in traf_rows if r['operator'] in major}
-    comparisons = [('2024-06', '2025-06'), ('2025-06', '2026-06'), ('2025-12', '2026-06')]
+    comparisons = [('2024-06', '2025-06'), ('2025-06', '2026-06'), ('2025-12', '2026-06'), ('2025-09', '2026-09'), ('2026-06', '2026-09')]
     out = []
     for base, end in comparisons:
         for op in sorted(major):
@@ -141,7 +141,7 @@ def build_fixed_operator_scatter(group_traffic):
     major = {'Entel', 'GTD', 'Grupo Claro-VTR', 'Movistar', 'Mundo'}
     conn = {(r['period'], r['operator']): r for r in conn_rows if r['operator'] in major}
     traf = {(r['period'], r['operator_group']): r for r in group_traffic if r['operator_group'] in major}
-    comparisons = [('2024-06', '2025-06'), ('2025-06', '2026-06'), ('2025-12', '2026-06')]
+    comparisons = [('2024-06', '2025-06'), ('2025-06', '2026-06'), ('2025-12', '2026-06'), ('2025-09', '2026-09'), ('2026-06', '2026-09')]
     out = []
     for base, end in comparisons:
         for op in sorted(major):
@@ -251,6 +251,9 @@ def build_4g5g_convergence():
                 'mechanical_crossover_month': add_months('2026-06', months) if months is not None else '',
                 'projection_note': 'Mechanical linear extrapolation; not a forecast',
             })
+    crossing = next((r for r in rows if r['gap_4g_minus_5g'] < 0), None)
+    if crossing:
+        summary.append({'window':'observed_5g_overtakes_4g','base_period':'2026-06','end_period':crossing['period'],'gap_base':by_period['2026-06']['gap_4g_minus_5g'],'gap_end':crossing['gap_4g_minus_5g'],'gap_closed':by_period['2026-06']['gap_4g_minus_5g']-crossing['gap_4g_minus_5g'],'projection_note':'Observed in SUBTEL monthly series; not a projection'})
     return rows, summary
 
 

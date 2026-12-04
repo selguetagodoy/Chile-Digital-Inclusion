@@ -1,7 +1,7 @@
 const MASTER_INTEGRATED = 'data/communal_master/chile_digital_inclusion_communes_2026_integrated.csv';
 const MASTER_BASE = 'data/communal_master/chile_digital_inclusion_communes_2026.csv';
 const GEO_URL = 'geo/chile_communes.geojson';
-const SECTOR_URL = 'data/subtel_sector_2026/sector_snapshot_2026q2.csv';
+const SECTOR_URL = 'data/subtel_sector_2026/sector_snapshot_2026q3.csv';
 const AGE_USE_URL = 'data/subtel_longitudinal/subtel_internet_use_by_age_2025.csv';
 const FINANCE_URL = 'data/economics/telecom_financials_2024_2026.csv';
 

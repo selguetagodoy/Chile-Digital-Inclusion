@@ -22,24 +22,24 @@
       "path": "data/communal_master/chile_digital_inclusion_communes_2026_integrated.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 315159,
-      "git_blob_sha": "799d045f5f17138f4c39404a0630a91f84194fa5"
+      "bytes": 327439,
+      "git_blob_sha": "fb42acef624121c727654be2cb865a50c2c6f912"
     },
     {
       "name": "communal-master-dictionary",
       "path": "data/metadata/communal_master_dictionary.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 49500,
-      "git_blob_sha": "fdc944f54d93d2afc1fe8d283c2239f9000955a6"
+      "bytes": 51905,
+      "git_blob_sha": "684957b747efec9e792968db714455b2e5f32c50"
     },
     {
       "name": "layer-catalog",
       "path": "data/metadata/layer_catalog.csv",
       "format": "csv",
       "mediatype": "text/csv",
-      "bytes": 9333,
-      "git_blob_sha": "3a8f3f7a1df9efc37c5aca323a38495d16643850"
+      "bytes": 10027,
+      "git_blob_sha": "8f322322a6f03a0e2f2b4069c48f3852d0ec3eb3"
     },
     {
       "name": "subtel-internet-use-by-age-2025",
@@ -112,6 +112,62 @@
       "mediatype": "text/csv",
       "bytes": 5574,
       "git_blob_sha": "1f3d73f15bc520d043ae8acb05b4685030608397"
+    },
+    {
+      "name": "subtel-sector-snapshot-2026q3",
+      "path": "data/subtel_sector_2026/sector_snapshot_2026q3.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 4528,
+      "git_blob_sha": "04b0136295f62d67a76eb500df48155aa02a69af"
+    },
+    {
+      "name": "subtel-sector-longitudinal",
+      "path": "data/subtel_sector_series/sector_core_monthly_long.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 198370,
+      "git_blob_sha": "c6e5f58c91050e9bc297bf1437f3f131079d3b21"
+    },
+    {
+      "name": "subtel-fixed-connections-commune-2026m09",
+      "path": "data/fixed_infrastructure_2026/commune_fixed_connections_2026_09.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 75095,
+      "git_blob_sha": "d95c925c5437660fa9c140be109c3422fc68c237"
+    },
+    {
+      "name": "subtel-source-manifest-2026m09",
+      "path": "data/subtel_sector_series/source_manifest_2026_09.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 815,
+      "git_blob_sha": "63fd6c8a611a44f0dbdf8a0fc6f5dddf2b1974c0"
+    },
+    {
+      "name": "subtel-commune-alignment-2026m09",
+      "path": "data/fixed_infrastructure_2026/source_alignment_qa_2026_09.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 3192,
+      "git_blob_sha": "b08e07297acbeab7bdedb8fd398907a57cab9dad"
+    },
+    {
+      "name": "subtel-commune-source-mapping-2026m09",
+      "path": "data/fixed_infrastructure_2026/source_row_mapping_2026_09.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 82860,
+      "git_blob_sha": "93a24424e9c1c43b8de9ed78425bc057f9c91502"
+    },
+    {
+      "name": "subtel-market-comparisons",
+      "path": "data/subtel_sector_series/market_dynamics_comparisons_2024_2026.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 24162,
+      "git_blob_sha": "4668ec421456353e450f2d1ee07f85bce9c5d9a5"
     }
   ]
 }

@@ -1,0 +1,23 @@
+period,indicator,value,unit,statistic_type,universe_or_basis,source_page,source_url,notes
+2026-09,fixed_internet_accesses,4935966,connections,observed,all fixed internet accesses,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/1_SERIES_CONEXIONES_INTERNET_FIJA_SEP26_091126.xlsx,
+2026-09,mobile_internet_3g4g5g_accesses,22886404,connections,observed,3G+4G+5G mobile accesses,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/2_SERIES_CONEXIONES_INTERNET_MOVIL_SEP26_091126.xlsx,
+2026-09,mobile_internet_all_technologies,22913065,connections,observed,2G+3G+4G+5G mobile accesses,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/2_SERIES_CONEXIONES_INTERNET_MOVIL_SEP26_091126.xlsx,
+2026-09,accesses_2g,26661,connections,observed,2g accesses,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/2_SERIES_CONEXIONES_INTERNET_MOVIL_SEP26_091126.xlsx,
+2026-09,accesses_3g,301784,connections,observed,3g accesses,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/2_SERIES_CONEXIONES_INTERNET_MOVIL_SEP26_091126.xlsx,
+2026-09,accesses_4g,11261353,connections,observed,4g accesses,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/2_SERIES_CONEXIONES_INTERNET_MOVIL_SEP26_091126.xlsx,
+2026-09,accesses_5g,11323267,connections,observed,5g accesses,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/2_SERIES_CONEXIONES_INTERNET_MOVIL_SEP26_091126.xlsx,
+2026-09,accesses_4g_minus_5g_gap,-61914,connections,derived,4G minus 5G,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/2_SERIES_CONEXIONES_INTERNET_MOVIL_SEP26_091126.xlsx,
+2026-09,fiber_connections,4363160,connections,observed,FTTx connections,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/1_SERIES_CONEXIONES_INTERNET_FIJA_SEP26_091126.xlsx,
+2026-09,fiber_share_fixed_connections,88.39526,percent,derived,all fixed connections,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/1_SERIES_CONEXIONES_INTERNET_FIJA_SEP26_091126.xlsx,
+2026-09,fixed_internet_yoy_growth,3.393946,percent,derived,September 2026 vs September 2025,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/1_SERIES_CONEXIONES_INTERNET_FIJA_SEP26_091126.xlsx,
+2026-09,mobile_internet_yoy_growth,2.316352,percent,derived,3G+4G+5G September 2026 vs September 2025,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/2_SERIES_CONEXIONES_INTERNET_MOVIL_SEP26_091126.xlsx,
+2026-09,accesses_4g_yoy_growth,-14.548774,percent,derived,4g September 2026 vs September 2025,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/2_SERIES_CONEXIONES_INTERNET_MOVIL_SEP26_091126.xlsx,
+2026-09,accesses_5g_yoy_growth,28.771867,percent,derived,5g September 2026 vs September 2025,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/2_SERIES_CONEXIONES_INTERNET_MOVIL_SEP26_091126.xlsx,
+2026-09,fixed_household_penetration_national,70.7,percent,official_estimate,SUBTEL estimate; residential connections and census households,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/Informe-del-Sector-Telecomunicaciones-Sep26-VF.pdf,Not unique households observed
+2026-09,fixed_household_penetration_urban,77.6,percent,official_estimate,SUBTEL estimate; residential connections and census households,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/Informe-del-Sector-Telecomunicaciones-Sep26-VF.pdf,Not unique households observed
+2026-09,fixed_household_penetration_rural,26.8,percent,official_estimate,SUBTEL estimate; residential connections and census households,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/Informe-del-Sector-Telecomunicaciones-Sep26-VF.pdf,Not unique households observed
+2026-09,fixed_traffic_monthly,3856140.657968,TB,observed,September monthly traffic,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/3_SERIES_TRAFICO_DATOS_FIJOS_SEP26_091126.xlsx,
+2026-09,fixed_traffic_12m,39.641,exabytes,observed,12 months ending September 2026,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/Informe-del-Sector-Telecomunicaciones-Sep26-VF.pdf,
+2026-09,mobile_traffic_monthly,681445.744237,TB,observed,September monthly traffic,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/3_SERIES_TRAFICO_DATOS_MOVILES_SEP26_091126.xlsx,
+2026-09,mobile_traffic_12m,8.0085,exabytes,observed,12 months ending September 2026,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/Informe-del-Sector-Telecomunicaciones-Sep26-VF.pdf,
+2026-09,fixed_residential_connections,4666347,connections,derived,sum of reported residential connections by commune,,https://www.subtel.gob.cl/wp-content/uploads/2026/12/1_SERIES_CONEXIONES_INTERNET_FIJA_SEP26_091126.xlsx,

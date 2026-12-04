@@ -68,7 +68,10 @@ period,hughesnet_connections,starlink_connections,two_named_satellite_providers_
 2025-12,4769,127539,132308,96.395532,2.758325,2.658902,Operator proxy using Hughesnet and Starlink only; not a complete technology-total measure of satellite access
 2026-01,4673,137129,141802,96.70456,2.943595,2.846591,Operator proxy using Hughesnet and Starlink only; not a complete technology-total measure of satellite access
 2026-02,4536,146417,150953,96.995091,3.119229,3.025499,Operator proxy using Hughesnet and Starlink only; not a complete technology-total measure of satellite access
-2026-03,4409,156623,161032,97.262035,3.311577,3.220907,Operator proxy using Hughesnet and Starlink only; not a complete technology-total measure of satellite access
-2026-04,4199,160189,164388,97.445677,3.369911,3.283833,Operator proxy using Hughesnet and Starlink only; not a complete technology-total measure of satellite access
-2026-05,4222,164294,168516,97.4946,3.451496,3.365022,Operator proxy using Hughesnet and Starlink only; not a complete technology-total measure of satellite access
-2026-06,4146,169445,173591,97.611627,3.542407,3.457801,Operator proxy using Hughesnet and Starlink only; not a complete technology-total measure of satellite access
+2026-03,4409,156623,161032,97.262035,3.308105,3.21753,Operator proxy using Hughesnet and Starlink only; not a complete technology-total measure of satellite access
+2026-04,4199,160189,164388,97.445677,3.366697,3.280701,Operator proxy using Hughesnet and Starlink only; not a complete technology-total measure of satellite access
+2026-05,4222,164294,168516,97.4946,3.447395,3.361024,Operator proxy using Hughesnet and Starlink only; not a complete technology-total measure of satellite access
+2026-06,4146,169445,173591,97.611627,3.539022,3.454497,Operator proxy using Hughesnet and Starlink only; not a complete technology-total measure of satellite access
+2026-07,4042,175631,179673,97.750358,3.657571,3.575288,Operator proxy using Hughesnet and Starlink only; not a complete technology-total measure of satellite access
+2026-08,3938,183979,187917,97.904394,3.851421,3.770711,Operator proxy using Hughesnet and Starlink only; not a complete technology-total measure of satellite access
+2026-09,3775,191791,195566,98.069705,3.962061,3.885582,Operator proxy using Hughesnet and Starlink only; not a complete technology-total measure of satellite access

@@ -14,11 +14,11 @@ MOBILE = ROOT / 'data/mobile_coverage_2025/commune_mobile_network_points_2025_03
 MOBILE_QA = ROOT / 'data/mobile_coverage_2025/spatial_assignment_coverage.csv'
 FIXED = ROOT / 'data/fixed_access_infrastructure/commune_fixed_access_presence.csv'
 FIXED_QA = ROOT / 'data/fixed_access_infrastructure/presence_query_qa.csv'
-FIXED_SUB = ROOT / 'data/fixed_infrastructure_2026/commune_fixed_connections_2026_06.csv'
+FIXED_SUB = ROOT / 'data/fixed_infrastructure_2026/commune_fixed_connections_2026_09.csv'
 FIXED_SUB_QA = ROOT / 'data/fixed_infrastructure_2026/source_match_qa.csv'
-FIXED_SUB_MISSING = ROOT / 'data/fixed_infrastructure_2026/source_not_reported_communes.csv'
-FIXED_SUB_ALIGNMENT = ROOT / 'data/fixed_infrastructure_2026/source_alignment_qa.csv'
-SECTOR = ROOT / 'data/subtel_sector_2026/sector_snapshot_2026q2.csv'
+FIXED_SUB_MISSING = ROOT / 'data/fixed_infrastructure_2026/source_not_reported_communes_2026_09.csv'
+FIXED_SUB_ALIGNMENT = ROOT / 'data/fixed_infrastructure_2026/source_alignment_qa_2026_09.csv'
+SECTOR = ROOT / 'data/subtel_sector_2026/sector_snapshot_2026q3.csv'
 OOKLA = ROOT / 'data/ookla/chile_2026q3_summary.csv'
 EDU_EST = ROOT / 'data/education_connectivity_2026/aulas_conectadas_2025_establishments.csv'
 EDU_ENRICHED = ROOT / 'data/education_connectivity_2026/aulas_conectadas_2025_establishments_enriched.csv'
@@ -62,6 +62,11 @@ REQUIRED_MASTER = {
     'subtel_fixed_residential_share_pct_2026m06',
     'subtel_fixed_residential_per_100_censo_households_2026m06',
     'subtel_fixed_source_status_2026m06',
+    'subtel_fixed_connections_total_2026m09',
+    'subtel_fixed_connections_residential_2026m09',
+    'subtel_fixed_residential_share_pct_2026m09',
+    'subtel_fixed_residential_per_100_censo_households_2026m09',
+    'subtel_fixed_source_status_2026m09',
 }
 REQUIRED_SECTOR = {
     'accesses_5g', 'fiber_share_fixed_connections',
@@ -105,7 +110,7 @@ def main() -> None:
     master_codes = [int(r['comuna']) for r in master]
     results.append(check('master_rows', len(master) == 346, f'{len(master)} commune rows'))
     results.append(check('master_unique_communes', len(set(master_codes)) == 346, f'{len(set(master_codes))} unique commune codes'))
-    results.append(check('master_columns', len(master_fields) == 140, f'{len(master_fields)} variables'))
+    results.append(check('master_columns', len(master_fields) == 145, f'{len(master_fields)} variables'))
     readme = README.read_text(encoding='utf-8')
     results.append(check(
         'readme_master_column_count',
@@ -234,11 +239,11 @@ def main() -> None:
     for ref in [
         'chile_digital_inclusion_communes_2026_integrated.csv',
         'chile_communes.geojson',
-        'sector_snapshot_2026q2.csv',
+        'sector_snapshot_2026q3.csv',
         'mobile_5g_operators_present_2025m03',
         'mineduc_aulas_selected_establishments_2025',
         'fixed_access_public_operators_present',
-        'subtel_fixed_residential_per_100_censo_households_2026m06',
+        'subtel_fixed_residential_per_100_censo_households_2026m09',
     ]:
         results.append(check(f'dashboard_reference:{ref}', ref in js, 'dashboard references expected data/field'))
 

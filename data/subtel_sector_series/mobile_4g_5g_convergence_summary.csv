@@ -4,3 +4,4 @@ window,base_period,end_period,gap_base,gap_end,gap_closed,avg_gap_closure_per_mo
 1S2026,2025-12,2026-06,2972710,627542,2345168,390861.333,,,
 crossover_projection_1S2026_average,2026-06,,627542,,,390861.333,1.606,2026-08,Mechanical linear extrapolation; not a forecast
 crossover_projection_trailing_3m_average,2026-06,,627542,,,303438.333,2.068,2026-08,Mechanical linear extrapolation; not a forecast
+observed_5g_overtakes_4g,2026-06,2026-09,627542,-61914,689456,,,,Observed in SUBTEL monthly series; not a projection
