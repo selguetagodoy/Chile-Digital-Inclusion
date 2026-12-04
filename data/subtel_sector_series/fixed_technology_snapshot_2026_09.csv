@@ -1,0 +1,7 @@
+period,technology,connections,share_pct,source_sheet,source_row,derivation
+2026-09,ADSL,8897,0.180248,7.7.1.CO_TEC_RG_EMP_FIJAS,25,explicit labelled total
+2026-09,HFC,357049,7.23362,7.7.1.CO_TEC_RG_EMP_FIJAS,25,explicit labelled total
+2026-09,WIMAX,63,0.001276,7.7.1.CO_TEC_RG_EMP_FIJAS,25,explicit labelled total
+2026-09,FTTX_FIBER,4363160,88.39526,7.7.1.CO_TEC_RG_EMP_FIJAS,25,explicit labelled total
+2026-09,OTHER_FIXED_TECHNOLOGIES_RESIDUAL,206797,4.189595,7.7.1.CO_TEC_RG_EMP_FIJAS,25,grand total minus ADSL/HFC/WIMAX/FTTX explicit totals
+2026-09,TOTAL_FIXED_CONNECTIONS,4935966,100.0,7.7.1.CO_TEC_RG_EMP_FIJAS,25,explicit Total Conexiones matching 7.1 national total

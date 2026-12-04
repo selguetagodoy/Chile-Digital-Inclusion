@@ -1,0 +1,8 @@
+dataset,rows,first_period,last_period
+fixed_connections_monthly.csv,211,2000-12,2026-09
+mobile_connections_by_technology_monthly.csv,202,2009-12,2026-09
+mobile_data_traffic_monthly.csv,112,2017-06,2026-09
+fixed_data_traffic_monthly.csv,93,2019-01,2026-09
+fixed_technology_snapshot_2026_09.csv,6,2026-09,2026-09
+sector_core_monthly_long.csv,2068,2000-12,2026-09
+sector_core_december_long_2000_2025.csv,185,2000-12,2025-12

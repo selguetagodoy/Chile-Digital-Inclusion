@@ -1,5 +1,7 @@
 # Chile Digital Inclusion
 
+**Actualizacion de datos SUBTEL (rama main):** 2026-12-03. Corte 2026-09: 4.935.966 conexiones fijas, 22.913.065 moviles y 346 comunas (345 con datos; Antartica sin reporte). Las series mensuales incorporan las revisiones oficiales; las capas comunales de marzo y junio se conservan como vintages. [Fuentes y hashes SHA-256](data/subtel_sector_series/source_manifest_2026_09.csv) | [QA regional](data/fixed_infrastructure_2026/source_alignment_qa_2026_09.csv). Esta actualizacion de main no modifica el snapshot DOI v0.1.0.
+
 ![Research project header](assets/research-card.svg)
 
 [![Data Package Integrity](https://github.com/selguetagodoy/Chile-Digital-Inclusion/actions/workflows/data-package.yml/badge.svg)](https://github.com/selguetagodoy/Chile-Digital-Inclusion/actions/workflows/data-package.yml)

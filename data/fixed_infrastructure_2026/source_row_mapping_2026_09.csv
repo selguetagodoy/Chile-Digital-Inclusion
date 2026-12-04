@@ -1,0 +1,693 @@
+metric,region,source_row,source_commune_label,mapped_commune,mapped_commune_name,value,source_cell_status,mapping_method,block_start_row,block_end_row,regional_subtotal_row
+total_fixed_connections_2026m09,1,10,Alto Hospicio,1107,Alto Hospicio,25299,numeric,regional_formula_block_order,10,17,18
+total_fixed_connections_2026m09,1,11,Camiña,1402,Camiña,77,numeric,regional_formula_block_order,10,17,18
+total_fixed_connections_2026m09,1,12,Colchane,1403,Colchane,144,numeric,regional_formula_block_order,10,17,18
+total_fixed_connections_2026m09,1,13,Huara,1404,Huara,388,numeric,regional_formula_block_order,10,17,18
+total_fixed_connections_2026m09,1,14,Iquique,1101,Iquique,64546,numeric,regional_formula_block_order,10,17,18
+total_fixed_connections_2026m09,1,15,Pica,1405,Pica,884,numeric,regional_formula_block_order,10,17,18
+total_fixed_connections_2026m09,1,16,Pozo Almonte,1401,Pozo Almonte,3117,numeric,regional_formula_block_order,10,17,18
+total_fixed_connections_2026m09,2,19,Antofagasta,2101,Antofagasta,120959,numeric,regional_formula_block_order,19,27,28
+total_fixed_connections_2026m09,2,20,Calama,2201,Calama,47753,numeric,regional_formula_block_order,19,27,28
+total_fixed_connections_2026m09,2,21,María Elena,2302,María Elena,1892,numeric,regional_formula_block_order,19,27,28
+total_fixed_connections_2026m09,2,22,Mejillones,2102,Mejillones,3243,numeric,regional_formula_block_order,19,27,28
+total_fixed_connections_2026m09,2,23,Ollagüe,2202,Ollagüe,83,numeric,regional_formula_block_order,19,27,28
+total_fixed_connections_2026m09,2,24,San Pedro de Atacama,2203,San Pedro de Atacama,1919,numeric,regional_formula_block_order,19,27,28
+total_fixed_connections_2026m09,2,25,Sierra Gorda,2103,Sierra Gorda,1043,numeric,regional_formula_block_order,19,27,28
+total_fixed_connections_2026m09,2,26,Taltal,2104,Taltal,3404,numeric,regional_formula_block_order,19,27,28
+total_fixed_connections_2026m09,2,27,Tocopilla,2301,Tocopilla,6790,numeric,regional_formula_block_order,19,27,28
+total_fixed_connections_2026m09,3,29,Alto Del Carmen,3302,Alto del Carmen,402,numeric,regional_formula_block_order,29,38,39
+total_fixed_connections_2026m09,3,30,Caldera,3102,Caldera,5342,numeric,regional_formula_block_order,29,38,39
+total_fixed_connections_2026m09,3,31,Chañaral,3201,Chañaral,2626,numeric,regional_formula_block_order,29,38,39
+total_fixed_connections_2026m09,3,32,Copiapó,3101,Copiapó,46616,numeric,regional_formula_block_order,29,38,39
+total_fixed_connections_2026m09,3,33,Diego de Almagro,3202,Diego de Almagro,2765,numeric,regional_formula_block_order,29,38,39
+total_fixed_connections_2026m09,3,34,Freirina,3303,Freirina,566,numeric,regional_formula_block_order,29,38,39
+total_fixed_connections_2026m09,3,35,Huasco,3304,Huasco,1789,numeric,regional_formula_block_order,29,38,39
+total_fixed_connections_2026m09,3,36,Tierra Amarilla,3103,Tierra Amarilla,2575,numeric,regional_formula_block_order,29,38,39
+total_fixed_connections_2026m09,3,37,Vallenar,3301,Vallenar,14696,numeric,regional_formula_block_order,29,38,39
+total_fixed_connections_2026m09,4,40,Andacollo,4103,Andacollo,1886,numeric,regional_formula_block_order,40,55,56
+total_fixed_connections_2026m09,4,41,Canela,4202,Canela,1599,numeric,regional_formula_block_order,40,55,56
+total_fixed_connections_2026m09,4,42,Combarbalá,4302,Combarbalá,1678,numeric,regional_formula_block_order,40,55,56
+total_fixed_connections_2026m09,4,43,Coquimbo,4102,Coquimbo,74823,numeric,regional_formula_block_order,40,55,56
+total_fixed_connections_2026m09,4,44,Illapel,4201,Illapel,5812,numeric,regional_formula_block_order,40,55,56
+total_fixed_connections_2026m09,4,45,La Higuera,4104,La Higuera,647,numeric,regional_formula_block_order,40,55,56
+total_fixed_connections_2026m09,4,46,La Serena,4101,La Serena,80930,numeric,regional_formula_block_order,40,55,56
+total_fixed_connections_2026m09,4,47,Los Vilos,4203,Los Vilos,6207,numeric,regional_formula_block_order,40,55,56
+total_fixed_connections_2026m09,4,48,Monte Patria,4303,Monte Patria,2727,numeric,regional_formula_block_order,40,55,56
+total_fixed_connections_2026m09,4,49,Ovalle,4301,Ovalle,22031,numeric,regional_formula_block_order,40,55,56
+total_fixed_connections_2026m09,4,50,Paihuano,4105,Paihuano,354,numeric,regional_formula_block_order,40,55,56
+total_fixed_connections_2026m09,4,51,Punitaqui,4304,Punitaqui,1434,numeric,regional_formula_block_order,40,55,56
+total_fixed_connections_2026m09,4,52,Río Hurtado,4305,Río Hurtado,408,numeric,regional_formula_block_order,40,55,56
+total_fixed_connections_2026m09,4,53,Salamanca,4204,Salamanca,3042,numeric,regional_formula_block_order,40,55,56
+total_fixed_connections_2026m09,4,54,Vicuña,4106,Vicuña,4232,numeric,regional_formula_block_order,40,55,56
+total_fixed_connections_2026m09,5,57,Algarrobo,5602,Algarrobo,9048,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,58,Cabildo,5402,Cabildo,2718,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,59,Calera,5502,Calera,13324,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,60,Calle Larga,5302,Calle Larga,4477,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,61,Cartagena,5603,Cartagena,7362,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,62,Casablanca,5102,Casablanca,6359,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,63,Catemu,5702,Catemu,2078,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,64,Concón,5103,Concón,20593,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,65,El Quisco,5604,El Quisco,8792,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,66,El Tabo,5605,El Tabo,7124,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,67,Hijuelas,5503,Hijuelas,4002,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,68,Isla de Pascua,5201,Isla de Pascua,2779,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,69,Juan Fernández,5104,Juan Fernández,256,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,70,La Cruz,5504,La Cruz,7530,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,71,La Ligua,5401,La Ligua,8315,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,72,Limache,5802,Limache,14891,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,73,Llaillay,5703,Llaillay,6034,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,74,Los Andes,5301,Los Andes,22513,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,75,Nogales,5506,Nogales,4860,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,76,Olmué,5803,Olmué,4778,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,77,Panquehue,5704,Panquehue,1713,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,78,Papudo,5403,Papudo,2805,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,79,Petorca,5404,Petorca,452,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,80,Puchuncaví,5105,Puchuncaví,8899,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,81,Putaendo,5705,Putaendo,2887,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,82,Quillota,5501,Quillota,27469,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,83,Quilpué,5801,Quilpué,55152,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,84,Quintero,5107,Quintero,9337,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,85,Rinconada,5303,Rinconada,3041,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,86,San Antonio,5601,San Antonio,25091,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,87,San Esteban,5304,San Esteban,4266,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,88,San Felipe,5701,San Felipe,21506,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,89,Santa María,5706,Santa María,2831,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,90,Santo Domingo,5606,Santo Domingo,5231,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,91,Valparaíso,5101,Valparaíso,87867,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,92,Villa Alemana,5804,Villa Alemana,51746,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,93,Viña del Mar,5109,Viña del Mar,125558,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,5,94,Zapallar,5405,Zapallar,3499,numeric,regional_formula_block_order,57,94,95
+total_fixed_connections_2026m09,6,96,Chépica,6302,Chépica,1122,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,97,Chimbarongo,6303,Chimbarongo,3674,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,98,Codegua,6102,Codegua,1700,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,99,Coinco,6103,Coinco,1572,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,100,Coltauco,6104,Coltauco,3781,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,101,Doñihue,6105,Doñihue,4532,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,102,Graneros,6106,Graneros,9094,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,103,La Estrella,6202,La Estrella,670,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,104,Las Cabras,6107,Las Cabras,2333,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,105,Litueche,6203,Litueche,1432,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,106,Lolol,6304,Lolol,683,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,107,Machalí,6108,Machalí,18045,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,108,Malloa,6109,Malloa,1338,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,109,Marchihue,6204,Marchihue,715,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,110,Mostazal,6110,Mostazal,4877,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,111,Nancagua,6305,Nancagua,2479,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,112,Navidad,6205,Navidad,2343,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,113,Olivar,6111,Olivar,2682,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,114,Palmilla,6306,Palmilla,567,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,115,Paredones,6206,Paredones,304,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,116,Peralillo,6307,Peralillo,983,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,117,Peumo,6112,Peumo,1471,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,118,Pichidegua,6113,Pichidegua,1851,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,119,Pichilemu,6201,Pichilemu,5995,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,120,Placilla,6308,Placilla,345,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,121,Pumanque,6309,Pumanque,172,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,122,Quinta de Tilcoco,6114,Quinta de Tilcoco,2413,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,123,Rancagua,6101,Rancagua,77858,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,124,Rengo,6115,Rengo,15261,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,125,Requinoa,6116,Requínoa,4439,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,126,San Fernando,6301,San Fernando,18883,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,127,San Vicente,6117,San Vicente,6645,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,6,128,Santa Cruz,6310,Santa Cruz,7292,numeric,regional_formula_block_order,96,128,129
+total_fixed_connections_2026m09,7,130,Cauquenes,7201,Cauquenes,9874,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,131,Chanco,7202,Chanco,459,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,132,Colbún,7402,Colbún,1603,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,133,Constitución,7102,Constitución,8205,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,134,Curepto,7103,Curepto,422,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,135,Curicó,7301,Curicó,47646,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,136,Empedrado,7104,Empedrado,304,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,137,Hualañé,7302,Hualañé,967,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,138,Licantén,7303,Licantén,1549,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,139,Linares,7401,Linares,20173,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,140,Longaví,7403,Longaví,4326,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,141,Maule,7105,Maule,10323,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,142,Molina,7304,Molina,6174,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,143,Parral,7404,Parral,11899,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,144,Pelarco,7106,Pelarco,446,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,145,Pelluhue,7203,Pelluhue,1830,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,146,Pencahue,7107,Pencahue,625,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,147,Rauco,7305,Rauco,1358,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,148,Retiro,7405,Retiro,3793,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,149,Río Claro,7108,Río Claro,928,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,150,Romeral,7306,Romeral,3100,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,151,Sagrada Familia,7307,Sagrada Familia,339,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,152,San Clemente,7109,San Clemente,5492,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,153,San Javier,7406,San Javier,5716,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,154,San Rafael,7110,San Rafael,801,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,155,Talca,7101,Talca,67999,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,156,Teno,7308,Teno,2613,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,157,Vichuquén,7309,Vichuquén,862,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,158,Villa Alegre,7407,Villa Alegre,1507,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,7,159,Yerbas Buenas,7408,Yerbas Buenas,1832,numeric,regional_formula_block_order,130,159,160
+total_fixed_connections_2026m09,8,161,Alto Biobío,8314,Alto Biobío,434,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,162,Antuco,8302,Antuco,246,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,163,Arauco,8202,Arauco,8775,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,164,Bulnes,8303,Cabrero,5823,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,165,Cabrero,8203,Cañete,5713,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,166,Cañete,8103,Chiguayante,26961,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,167,Chiguayante,8101,Concepción,100073,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,168,Chillán,8204,Contulmo,1160,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,169,Chillán Viejo,8102,Coronel,38066,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,170,Cobquecura,8205,Curanilahue,8358,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,171,Coelemu,8104,Florida,1688,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,172,Coihueco,8112,Hualpén,29065,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,173,Concepción,8105,Hualqui,6753,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,174,Contulmo,8304,Laja,4300,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,175,Coronel,8201,Lebu,6602,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,176,Curanilahue,8206,Los Álamos,5144,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,177,El Carmen,8301,Los Ángeles,59498,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,178,Florida,8106,Lota,11638,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,179,Hualpén,8305,Mulchén,5057,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,180,Hualqui,8306,Nacimiento,5810,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,181,Laja,8307,Negrete,933,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,182,Lebu,8107,Penco,13329,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,183,Los Alamos,8308,Quilaco,614,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,184,Los Angeles,8309,Quilleco,229,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,185,Lota,8108,San Pedro de La paz,52873,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,186,Mulchén,8310,San Rosendo,565,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,187,Nacimiento,8311,Santa Bárbara,2180,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,188,Negrete,8109,Santa Juana,3605,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,189,Ninhue,8110,Talcahuano,47353,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,190,Ñiquén,8207,Tirúa,480,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,191,Pemuco,8111,Tomé,18449,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,192,Penco,8312,Tucapel,3173,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,8,193,Pinto,8313,Yumbel,3759,numeric,regional_formula_block_order,161,193,194
+total_fixed_connections_2026m09,9,195,Quilaco,9201,Angol,14643,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,196,Quilleco,9102,Carahue,1987,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,197,Quillón,9121,Cholchol,853,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,198,Quirihue,9202,Collipulli,4379,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,199,Ranquil,9103,Cunco,3305,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,200,San Carlos,9203,Curacautín,4029,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,201,San Fabián,9104,Curarrehue,443,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,202,San Ignacio,9204,Ercilla,1053,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,203,San Nicolás,9105,Freire,2959,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,204,San Pedro de la Paz,9106,Galvarino,921,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,205,San Rosendo,9107,Gorbea,1949,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,206,Santa Bárbara,9108,Lautaro,8237,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,207,Santa Juana,9109,Loncoche,4988,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,208,Talcahuano,9205,Lonquimay,426,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,209,Tirúa,9206,Los Sauces,1120,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,210,Tomé,9207,Lumaco,443,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,211,Treguaco,9110,Melipeuco,356,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,212,Tucapel,9111,Nueva Imperial,4881,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,213,Yumbel,9112,Padre Las Casas,12119,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,214,Yungay,9113,Perquenco,901,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,215,,9114,Pitrufquén,8061,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,216,Angol,9115,Pucón,8118,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,217,Carahue,9208,Purén,1846,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,218,Cholchol,9209,Renaico,1381,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,219,Collipulli,9116,Saavedra,688,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,220,Cunco,9101,Temuco,98796,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,221,Curacautín,9117,Teodoro Schmidt,1480,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,222,Curarrehue,9118,Toltén,1364,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,223,Ercilla,9210,Traiguén,3313,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,224,Freire,9211,Victoria,9564,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,225,Galvarino,9119,Vilcún,4053,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,9,226,Gorbea,9120,Villarrica,18041,numeric,regional_formula_block_order,195,226,227
+total_fixed_connections_2026m09,10,228,Loncoche,10202,Ancud,7963,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,229,Lonquimay,10102,Calbuco,5593,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,230,Los Sauces,10201,Castro,10567,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,231,Lumaco,10401,Chaitén,973,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,232,Melipeuco,10203,Chonchi,1793,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,233,Nueva Imperial,10103,Cochamó,588,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,234,Padre Las Casas,10204,Curaco de Vélez,291,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,235,Perquenco,10205,Dalcahue,1787,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,236,Pitrufquén,10104,Fresia,1422,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,237,Pucón,10105,Frutillar,4997,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,238,Purén,10402,Futaleufú,884,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,239,Renaico,10403,Hualaihué,832,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,240,Saavedra,10107,Llanquihue,4084,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,241,Temuco,10106,Los Muermos,1701,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,242,Teodoro Schmidt,10108,Maullín,1630,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,243,Toltén,10301,Osorno,46395,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,244,Traiguén,10404,Palena,494,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,245,Victoria,10101,Puerto Montt,68819,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,246,Vilcún,10302,Puerto Octay,1141,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,247,Villarrica,10109,Puerto Varas,14887,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,248,,10206,Puqueldón,216,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,249,Ancud,10303,Purranque,3610,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,250,Calbuco,10304,Puyehue,1687,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,251,Castro,10207,Queilén,558,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,252,Chaitén,10208,Quellón,3779,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,253,Chonchi,10209,Quemchi,858,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,254,Cochamó,10210,Quinchao,637,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,255,Curaco de Vélez,10305,Río Negro,2037,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,256,Dalcahue,10306,San Juan de la Costa,271,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,10,257,Fresia,10307,San Pablo,1677,numeric,regional_formula_block_order,228,258,259
+total_fixed_connections_2026m09,11,260,Hualaihue,11201,Aysén,5874,numeric,regional_formula_block_order,260,270,271
+total_fixed_connections_2026m09,11,261,Llanquihue,11401,Chile Chico,887,numeric,regional_formula_block_order,260,270,271
+total_fixed_connections_2026m09,11,262,Los Muermos,11202,Cisnes,1680,numeric,regional_formula_block_order,260,270,271
+total_fixed_connections_2026m09,11,263,Maullín,11301,Cochrane,843,numeric,regional_formula_block_order,260,270,271
+total_fixed_connections_2026m09,11,264,Osorno,11101,Coyhaique,15893,numeric,regional_formula_block_order,260,270,271
+total_fixed_connections_2026m09,11,265,Palena,11203,Guaitecas,359,numeric,regional_formula_block_order,260,270,271
+total_fixed_connections_2026m09,11,266,Puerto Montt,11102,Lago Verde,197,numeric,regional_formula_block_order,260,270,271
+total_fixed_connections_2026m09,11,267,Puerto Octay,11302,O'Higgins,276,numeric,regional_formula_block_order,260,270,271
+total_fixed_connections_2026m09,11,268,Puerto Varas,11402,Río Ibáñez,628,numeric,regional_formula_block_order,260,270,271
+total_fixed_connections_2026m09,11,269,Puqueldón,11303,Tortel,58,numeric,regional_formula_block_order,260,270,271
+total_fixed_connections_2026m09,12,272,Queilén,12202,Antártica,,blank,regional_formula_block_order,272,282,283
+total_fixed_connections_2026m09,12,273,Quellón,12201,Cabo de Hornos,460,numeric,regional_formula_block_order,272,282,283
+total_fixed_connections_2026m09,12,274,Quemchi,12102,Laguna Blanca,45,numeric,regional_formula_block_order,272,282,283
+total_fixed_connections_2026m09,12,275,Quinchao,12401,Natales,9107,numeric,regional_formula_block_order,272,282,283
+total_fixed_connections_2026m09,12,276,Río Negro,12301,Porvenir,2193,numeric,regional_formula_block_order,272,282,283
+total_fixed_connections_2026m09,12,277,San Juan de la Costa,12302,Primavera,111,numeric,regional_formula_block_order,272,282,283
+total_fixed_connections_2026m09,12,278,San Pablo,12101,Punta Arenas,45528,numeric,regional_formula_block_order,272,282,283
+total_fixed_connections_2026m09,12,279,Sin clasificación,12103,Río Verde,89,numeric,regional_formula_block_order,272,282,283
+total_fixed_connections_2026m09,12,280,,12104,San Gregorio,142,numeric,regional_formula_block_order,272,282,283
+total_fixed_connections_2026m09,12,281,Aisén,12303,Timaukel,74,numeric,regional_formula_block_order,272,282,283
+total_fixed_connections_2026m09,12,282,Chile Chico,12402,Torres del Paine,226,numeric,regional_formula_block_order,272,282,283
+total_fixed_connections_2026m09,13,284,Cochrane,13502,Alhué,2862,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,285,Coyhaique,13402,Buin,21884,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,286,Guaitecas,13403,Calera de Tango,3792,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,287,Lago Verde,13102,Cerrillos,23109,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,288,O'Higgins,13103,Cerro Navia,28783,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,289,Río Ibáñez,13301,Colina,41742,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,290,Tortel,13104,Conchalí,30455,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,291,Sin clasificación,13503,Curacaví,4341,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,292,,13105,El Bosque,37204,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,293,Antártica,13602,El Monte,6744,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,294,Cabo de Hornos,13106,Estación Central,54685,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,295,Laguna Blanca,13107,Huechuraba,28978,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,296,Natales,13108,Independencia,33382,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,297,Porvenir,13603,Isla de Maipo,6553,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,298,Primavera,13109,La Cisterna,35717,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,299,Punta Arenas,13110,La Florida,119753,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,300,Río Verde,13111,La Granja,25527,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,301,San Gregorio,13112,La Pintana,16967,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,302,Timaukel,13113,La Reina,29540,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,303,Torres del Paine,13302,Lampa,23882,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,304,,13114,Las Condes,125784,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,305,Alhué,13115,Lo Barnechea,31934,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,306,Buin,13116,Lo Espejo,15632,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,307,Calera de Tango,13117,Lo Prado,22295,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,308,Cerrillos,13118,Macul,42411,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,309,Cerro Navia,13119,Maipú,147877,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,310,Colina,13504,María Pinto,427,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,311,Conchalí,13501,Melipilla,20120,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,312,Curacaví,13120,Ñuñoa,109109,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,313,El Bosque,13604,Padre Hurtado,21667,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,314,El Monte,13404,Paine,8433,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,315,Estación Central,13121,Pedro Aguirre Cerda,23099,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,316,Huechuraba,13605,Peñaflor,24170,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,317,Independencia,13122,Peñalolén,57376,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,318,Isla de Maipo,13202,Pirque,4471,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,319,La Cisterna,13123,Providencia,75330,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,320,La Florida,13124,Pudahuel,58467,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,321,La Granja,13201,Puente Alto,143340,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,322,La Pintana,13125,Quilicura,50973,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,323,La Reina,13126,Quinta Normal,35984,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,324,Lampa,13127,Recoleta,38994,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,325,Las Condes,13128,Renca,34511,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,326,Lo Barnechea,13401,San Bernardo,70233,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,327,Lo Espejo,13129,San Joaquín,26735,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,328,Lo Prado,13203,San José de Maipo,2272,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,329,Macul,13130,San Miguel,55613,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,330,Maipú,13505,San Pedro,646,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,331,María Pinto,13131,San Ramón,15119,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,332,Melipilla,13101,Santiago,211429,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,333,Ñuñoa,13601,Talagante,15969,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,334,Padre Hurtado,13303,Tiltil,3507,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,13,335,Paine,13132,Vitacura,37034,numeric,regional_formula_block_order,284,336,337
+total_fixed_connections_2026m09,14,338,Peñalolén,14102,Corral,552,numeric,regional_formula_block_order,338,349,350
+total_fixed_connections_2026m09,14,339,Pirque,14202,Futrono,1798,numeric,regional_formula_block_order,338,349,350
+total_fixed_connections_2026m09,14,340,Providencia,14201,La Unión,9094,numeric,regional_formula_block_order,338,349,350
+total_fixed_connections_2026m09,14,341,Pudahuel,14203,Lago Ranco,1049,numeric,regional_formula_block_order,338,349,350
+total_fixed_connections_2026m09,14,342,Puente Alto,14103,Lanco,2816,numeric,regional_formula_block_order,338,349,350
+total_fixed_connections_2026m09,14,343,Quilicura,14104,Los Lagos,2659,numeric,regional_formula_block_order,338,349,350
+total_fixed_connections_2026m09,14,344,Quinta Normal,14105,Máfil,1240,numeric,regional_formula_block_order,338,349,350
+total_fixed_connections_2026m09,14,345,Recoleta,14106,Mariquina,4156,numeric,regional_formula_block_order,338,349,350
+total_fixed_connections_2026m09,14,346,Renca,14107,Paillaco,3193,numeric,regional_formula_block_order,338,349,350
+total_fixed_connections_2026m09,14,347,San Bernardo,14108,Panguipulli,5466,numeric,regional_formula_block_order,338,349,350
+total_fixed_connections_2026m09,14,348,San Joaquín,14204,Río Bueno,5904,numeric,regional_formula_block_order,338,349,350
+total_fixed_connections_2026m09,14,349,San José de Maipo,14101,Valdivia,50017,numeric,regional_formula_block_order,338,349,350
+total_fixed_connections_2026m09,15,351,San Pedro,15101,Arica,59520,numeric,regional_formula_block_order,351,354,355
+total_fixed_connections_2026m09,15,352,San Ramón,15102,Camarones,95,numeric,regional_formula_block_order,351,354,355
+total_fixed_connections_2026m09,15,353,Santiago,15202,General Lagos,1125,numeric,regional_formula_block_order,351,354,355
+total_fixed_connections_2026m09,15,354,Talagante,15201,Putre,147,numeric,regional_formula_block_order,351,354,355
+total_fixed_connections_2026m09,16,356,Vitacura,16102,Bulnes,3857,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,357,Sin clasificación,16101,Chillán,56819,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,358,,16103,Chillán Viejo,10909,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,359,Corral,16202,Cobquecura,876,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,360,Futrono,16203,Coelemu,2909,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,361,La Unión,16302,Coihueco,1574,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,362,Lago Ranco,16104,El Carmen,726,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,363,Lanco,16204,Ninhue,394,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,364,Los Lagos,16303,Ñiquén,379,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,365,Mafil,16105,Pemuco,932,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,366,Mariquina,16106,Pinto,2539,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,367,Paillaco,16205,Portezuelo,346,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,368,Panguipulli,16107,Quillón,3388,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,369,Río Bueno,16201,Quirihue,1029,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,370,Valdivia,16206,Ránquil,709,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,371,,16301,San Carlos,9967,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,372,Arica,16304,San Fabián,743,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,373,Camarones,16108,San Ignacio,1320,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,374,General Lagos,16305,San Nicolás,681,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,375,Putre,16207,Trehuaco,498,numeric,regional_formula_block_order,356,376,377
+total_fixed_connections_2026m09,16,376,,16109,Yungay,2808,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,1,10,Alto Hospicio,1107,Alto Hospicio,24100,numeric,regional_formula_block_order,10,17,18
+residential_fixed_connections_2026m09,1,11,Camiña,1402,Camiña,59,numeric,regional_formula_block_order,10,17,18
+residential_fixed_connections_2026m09,1,12,Colchane,1403,Colchane,108,numeric,regional_formula_block_order,10,17,18
+residential_fixed_connections_2026m09,1,13,Huara,1404,Huara,330,numeric,regional_formula_block_order,10,17,18
+residential_fixed_connections_2026m09,1,14,Iquique,1101,Iquique,51985,numeric,regional_formula_block_order,10,17,18
+residential_fixed_connections_2026m09,1,15,Pica,1405,Pica,747,numeric,regional_formula_block_order,10,17,18
+residential_fixed_connections_2026m09,1,16,Pozo Almonte,1401,Pozo Almonte,2801,numeric,regional_formula_block_order,10,17,18
+residential_fixed_connections_2026m09,2,19,Antofagasta,2101,Antofagasta,112337,numeric,regional_formula_block_order,19,27,28
+residential_fixed_connections_2026m09,2,20,Calama,2201,Calama,45038,numeric,regional_formula_block_order,19,27,28
+residential_fixed_connections_2026m09,2,21,María Elena,2302,María Elena,1716,numeric,regional_formula_block_order,19,27,28
+residential_fixed_connections_2026m09,2,22,Mejillones,2102,Mejillones,2918,numeric,regional_formula_block_order,19,27,28
+residential_fixed_connections_2026m09,2,23,Ollagüe,2202,Ollagüe,56,numeric,regional_formula_block_order,19,27,28
+residential_fixed_connections_2026m09,2,24,San Pedro de Atacama,2203,San Pedro de Atacama,1736,numeric,regional_formula_block_order,19,27,28
+residential_fixed_connections_2026m09,2,25,Sierra Gorda,2103,Sierra Gorda,796,numeric,regional_formula_block_order,19,27,28
+residential_fixed_connections_2026m09,2,26,Taltal,2104,Taltal,3158,numeric,regional_formula_block_order,19,27,28
+residential_fixed_connections_2026m09,2,27,Tocopilla,2301,Tocopilla,6396,numeric,regional_formula_block_order,19,27,28
+residential_fixed_connections_2026m09,3,29,Alto Del Carmen,3302,Alto del Carmen,366,numeric,regional_formula_block_order,29,38,39
+residential_fixed_connections_2026m09,3,30,Caldera,3102,Caldera,5141,numeric,regional_formula_block_order,29,38,39
+residential_fixed_connections_2026m09,3,31,Chañaral,3201,Chañaral,2533,numeric,regional_formula_block_order,29,38,39
+residential_fixed_connections_2026m09,3,32,Copiapó,3101,Copiapó,44194,numeric,regional_formula_block_order,29,38,39
+residential_fixed_connections_2026m09,3,33,Diego de Almagro,3202,Diego de Almagro,2526,numeric,regional_formula_block_order,29,38,39
+residential_fixed_connections_2026m09,3,34,Freirina,3303,Freirina,539,numeric,regional_formula_block_order,29,38,39
+residential_fixed_connections_2026m09,3,35,Huasco,3304,Huasco,1673,numeric,regional_formula_block_order,29,38,39
+residential_fixed_connections_2026m09,3,36,Tierra Amarilla,3103,Tierra Amarilla,2389,numeric,regional_formula_block_order,29,38,39
+residential_fixed_connections_2026m09,3,37,Vallenar,3301,Vallenar,13807,numeric,regional_formula_block_order,29,38,39
+residential_fixed_connections_2026m09,4,40,Andacollo,4103,Andacollo,1833,numeric,regional_formula_block_order,40,55,56
+residential_fixed_connections_2026m09,4,41,Canela,4202,Canela,1565,numeric,regional_formula_block_order,40,55,56
+residential_fixed_connections_2026m09,4,42,Combarbalá,4302,Combarbalá,1582,numeric,regional_formula_block_order,40,55,56
+residential_fixed_connections_2026m09,4,43,Coquimbo,4102,Coquimbo,71767,numeric,regional_formula_block_order,40,55,56
+residential_fixed_connections_2026m09,4,44,Illapel,4201,Illapel,5520,numeric,regional_formula_block_order,40,55,56
+residential_fixed_connections_2026m09,4,45,La Higuera,4104,La Higuera,614,numeric,regional_formula_block_order,40,55,56
+residential_fixed_connections_2026m09,4,46,La Serena,4101,La Serena,76208,numeric,regional_formula_block_order,40,55,56
+residential_fixed_connections_2026m09,4,47,Los Vilos,4203,Los Vilos,5904,numeric,regional_formula_block_order,40,55,56
+residential_fixed_connections_2026m09,4,48,Monte Patria,4303,Monte Patria,2606,numeric,regional_formula_block_order,40,55,56
+residential_fixed_connections_2026m09,4,49,Ovalle,4301,Ovalle,20532,numeric,regional_formula_block_order,40,55,56
+residential_fixed_connections_2026m09,4,50,Paihuano,4105,Paihuano,325,numeric,regional_formula_block_order,40,55,56
+residential_fixed_connections_2026m09,4,51,Punitaqui,4304,Punitaqui,1370,numeric,regional_formula_block_order,40,55,56
+residential_fixed_connections_2026m09,4,52,Río Hurtado,4305,Río Hurtado,367,numeric,regional_formula_block_order,40,55,56
+residential_fixed_connections_2026m09,4,53,Salamanca,4204,Salamanca,2836,numeric,regional_formula_block_order,40,55,56
+residential_fixed_connections_2026m09,4,54,Vicuña,4106,Vicuña,4071,numeric,regional_formula_block_order,40,55,56
+residential_fixed_connections_2026m09,5,57,Algarrobo,5602,Algarrobo,8615,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,58,Cabildo,5402,Cabildo,2612,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,59,Calera,5502,Calera,12736,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,60,Calle Larga,5302,Calle Larga,4317,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,61,Cartagena,5603,Cartagena,7311,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,62,Casablanca,5102,Casablanca,6037,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,63,Catemu,5702,Catemu,2017,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,64,Concón,5103,Concón,18815,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,65,El Quisco,5604,El Quisco,8659,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,66,El Tabo,5605,El Tabo,6998,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,67,Hijuelas,5503,Hijuelas,3923,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,68,Isla de Pascua,5201,Isla de Pascua,2688,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,69,Juan Fernández,5104,Juan Fernández,239,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,70,La Cruz,5504,La Cruz,7194,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,71,La Ligua,5401,La Ligua,8021,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,72,Limache,5802,Limache,14283,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,73,Llaillay,5703,Llaillay,5813,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,74,Los Andes,5301,Los Andes,21099,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,75,Nogales,5506,Nogales,4762,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,76,Olmué,5803,Olmué,4644,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,77,Panquehue,5704,Panquehue,1644,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,78,Papudo,5403,Papudo,2603,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,79,Petorca,5404,Petorca,429,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,80,Puchuncaví,5105,Puchuncaví,8725,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,81,Putaendo,5705,Putaendo,2819,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,82,Quillota,5501,Quillota,26188,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,83,Quilpué,5801,Quilpué,52604,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,84,Quintero,5107,Quintero,8989,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,85,Rinconada,5303,Rinconada,2949,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,86,San Antonio,5601,San Antonio,24166,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,87,San Esteban,5304,San Esteban,4123,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,88,San Felipe,5701,San Felipe,20453,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,89,Santa María,5706,Santa María,2715,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,90,Santo Domingo,5606,Santo Domingo,4982,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,91,Valparaíso,5101,Valparaíso,83389,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,92,Villa Alemana,5804,Villa Alemana,49439,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,93,Viña del Mar,5109,Viña del Mar,117538,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,5,94,Zapallar,5405,Zapallar,3272,numeric,regional_formula_block_order,57,94,95
+residential_fixed_connections_2026m09,6,96,Chépica,6302,Chépica,1093,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,97,Chimbarongo,6303,Chimbarongo,3541,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,98,Codegua,6102,Codegua,1675,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,99,Coinco,6103,Coinco,1554,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,100,Coltauco,6104,Coltauco,3720,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,101,Doñihue,6105,Doñihue,4421,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,102,Graneros,6106,Graneros,8906,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,103,La Estrella,6202,La Estrella,655,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,104,Las Cabras,6107,Las Cabras,2237,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,105,Litueche,6203,Litueche,1389,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,106,Lolol,6304,Lolol,655,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,107,Machalí,6108,Machalí,17321,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,108,Malloa,6109,Malloa,1299,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,109,Marchihue,6204,Marchihue,676,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,110,Mostazal,6110,Mostazal,4745,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,111,Nancagua,6305,Nancagua,2404,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,112,Navidad,6205,Navidad,2304,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,113,Olivar,6111,Olivar,2576,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,114,Palmilla,6306,Palmilla,549,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,115,Paredones,6206,Paredones,278,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,116,Peralillo,6307,Peralillo,944,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,117,Peumo,6112,Peumo,1448,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,118,Pichidegua,6113,Pichidegua,1814,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,119,Pichilemu,6201,Pichilemu,5807,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,120,Placilla,6308,Placilla,325,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,121,Pumanque,6309,Pumanque,153,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,122,Quinta de Tilcoco,6114,Quinta de Tilcoco,2365,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,123,Rancagua,6101,Rancagua,74016,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,124,Rengo,6115,Rengo,14671,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,125,Requinoa,6116,Requínoa,4279,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,126,San Fernando,6301,San Fernando,17200,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,127,San Vicente,6117,San Vicente,6382,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,6,128,Santa Cruz,6310,Santa Cruz,6664,numeric,regional_formula_block_order,96,128,129
+residential_fixed_connections_2026m09,7,130,Cauquenes,7201,Cauquenes,9528,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,131,Chanco,7202,Chanco,441,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,132,Colbún,7402,Colbún,1560,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,133,Constitución,7102,Constitución,7822,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,134,Curepto,7103,Curepto,401,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,135,Curicó,7301,Curicó,44618,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,136,Empedrado,7104,Empedrado,292,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,137,Hualañé,7302,Hualañé,932,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,138,Licantén,7303,Licantén,1516,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,139,Linares,7401,Linares,18869,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,140,Longaví,7403,Longaví,4231,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,141,Maule,7105,Maule,10033,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,142,Molina,7304,Molina,5943,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,143,Parral,7404,Parral,11475,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,144,Pelarco,7106,Pelarco,421,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,145,Pelluhue,7203,Pelluhue,1809,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,146,Pencahue,7107,Pencahue,555,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,147,Rauco,7305,Rauco,1342,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,148,Retiro,7405,Retiro,3726,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,149,Río Claro,7108,Río Claro,907,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,150,Romeral,7306,Romeral,2852,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,151,Sagrada Familia,7307,Sagrada Familia,308,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,152,San Clemente,7109,San Clemente,5279,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,153,San Javier,7406,San Javier,5493,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,154,San Rafael,7110,San Rafael,780,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,155,Talca,7101,Talca,63933,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,156,Teno,7308,Teno,2499,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,157,Vichuquén,7309,Vichuquén,827,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,158,Villa Alegre,7407,Villa Alegre,1474,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,7,159,Yerbas Buenas,7408,Yerbas Buenas,1744,numeric,regional_formula_block_order,130,159,160
+residential_fixed_connections_2026m09,8,161,Alto Biobío,8314,Alto Biobío,382,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,162,Antuco,8302,Antuco,230,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,163,Arauco,8202,Arauco,8464,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,164,Bulnes,8303,Cabrero,5665,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,165,Cabrero,8203,Cañete,5498,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,166,Cañete,8103,Chiguayante,26129,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,167,Chiguayante,8101,Concepción,91445,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,168,Chillán,8204,Contulmo,1112,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,169,Chillán Viejo,8102,Coronel,37409,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,170,Cobquecura,8205,Curanilahue,8198,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,171,Coelemu,8104,Florida,1618,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,172,Coihueco,8112,Hualpén,27989,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,173,Concepción,8105,Hualqui,6491,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,174,Contulmo,8304,Laja,4193,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,175,Coronel,8201,Lebu,6458,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,176,Curanilahue,8206,Los Álamos,5053,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,177,El Carmen,8301,Los Ángeles,56466,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,178,Florida,8106,Lota,11487,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,179,Hualpén,8305,Mulchén,4941,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,180,Hualqui,8306,Nacimiento,5677,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,181,Laja,8307,Negrete,911,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,182,Lebu,8107,Penco,13006,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,183,Los Alamos,8308,Quilaco,587,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,184,Los Angeles,8309,Quilleco,200,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,185,Lota,8108,San Pedro de La paz,51017,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,186,Mulchén,8310,San Rosendo,540,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,187,Nacimiento,8311,Santa Bárbara,2117,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,188,Negrete,8109,Santa Juana,3529,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,189,Ninhue,8110,Talcahuano,45520,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,190,Ñiquén,8207,Tirúa,447,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,191,Pemuco,8111,Tomé,17846,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,192,Penco,8312,Tucapel,3109,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,8,193,Pinto,8313,Yumbel,3706,numeric,regional_formula_block_order,161,193,194
+residential_fixed_connections_2026m09,9,195,Quilaco,9201,Angol,14160,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,196,Quilleco,9102,Carahue,1913,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,197,Quillón,9121,Cholchol,825,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,198,Quirihue,9202,Collipulli,4305,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,199,Ranquil,9103,Cunco,3254,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,200,San Carlos,9203,Curacautín,3968,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,201,San Fabián,9104,Curarrehue,406,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,202,San Ignacio,9204,Ercilla,1026,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,203,San Nicolás,9105,Freire,2894,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,204,San Pedro de la Paz,9106,Galvarino,883,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,205,San Rosendo,9107,Gorbea,1835,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,206,Santa Bárbara,9108,Lautaro,7942,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,207,Santa Juana,9109,Loncoche,4793,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,208,Talcahuano,9205,Lonquimay,360,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,209,Tirúa,9206,Los Sauces,1076,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,210,Tomé,9207,Lumaco,406,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,211,Treguaco,9110,Melipeuco,329,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,212,Tucapel,9111,Nueva Imperial,4732,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,213,Yumbel,9112,Padre Las Casas,11800,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,214,Yungay,9113,Perquenco,889,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,215,,9114,Pitrufquén,7605,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,216,Angol,9115,Pucón,7684,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,217,Carahue,9208,Purén,1774,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,218,Cholchol,9209,Renaico,1360,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,219,Collipulli,9116,Saavedra,655,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,220,Cunco,9101,Temuco,92393,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,221,Curacautín,9117,Teodoro Schmidt,1445,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,222,Curarrehue,9118,Toltén,1281,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,223,Ercilla,9210,Traiguén,3270,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,224,Freire,9211,Victoria,9220,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,225,Galvarino,9119,Vilcún,3947,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,9,226,Gorbea,9120,Villarrica,17389,numeric,regional_formula_block_order,195,226,227
+residential_fixed_connections_2026m09,10,228,Loncoche,10202,Ancud,7558,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,229,Lonquimay,10102,Calbuco,5335,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,230,Los Sauces,10201,Castro,10154,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,231,Lumaco,10401,Chaitén,876,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,232,Melipeuco,10203,Chonchi,1700,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,233,Nueva Imperial,10103,Cochamó,531,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,234,Padre Las Casas,10204,Curaco de Vélez,277,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,235,Perquenco,10205,Dalcahue,1680,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,236,Pitrufquén,10104,Fresia,1375,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,237,Pucón,10105,Frutillar,4855,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,238,Purén,10402,Futaleufú,833,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,239,Renaico,10403,Hualaihué,752,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,240,Saavedra,10107,Llanquihue,3975,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,241,Temuco,10106,Los Muermos,1649,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,242,Teodoro Schmidt,10108,Maullín,1569,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,243,Toltén,10301,Osorno,44503,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,244,Traiguén,10404,Palena,446,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,245,Victoria,10101,Puerto Montt,65661,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,246,Vilcún,10302,Puerto Octay,1102,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,247,Villarrica,10109,Puerto Varas,14151,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,248,,10206,Puqueldón,196,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,249,Ancud,10303,Purranque,3456,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,250,Calbuco,10304,Puyehue,1620,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,251,Castro,10207,Queilén,513,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,252,Chaitén,10208,Quellón,3622,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,253,Chonchi,10209,Quemchi,787,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,254,Cochamó,10210,Quinchao,549,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,255,Curaco de Vélez,10305,Río Negro,1994,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,256,Dalcahue,10306,San Juan de la Costa,231,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,10,257,Fresia,10307,San Pablo,1624,numeric,regional_formula_block_order,228,258,259
+residential_fixed_connections_2026m09,11,260,Hualaihue,11201,Aysén,5484,numeric,regional_formula_block_order,260,270,271
+residential_fixed_connections_2026m09,11,261,Llanquihue,11401,Chile Chico,827,numeric,regional_formula_block_order,260,270,271
+residential_fixed_connections_2026m09,11,262,Los Muermos,11202,Cisnes,1527,numeric,regional_formula_block_order,260,270,271
+residential_fixed_connections_2026m09,11,263,Maullín,11301,Cochrane,794,numeric,regional_formula_block_order,260,270,271
+residential_fixed_connections_2026m09,11,264,Osorno,11101,Coyhaique,15178,numeric,regional_formula_block_order,260,270,271
+residential_fixed_connections_2026m09,11,265,Palena,11203,Guaitecas,286,numeric,regional_formula_block_order,260,270,271
+residential_fixed_connections_2026m09,11,266,Puerto Montt,11102,Lago Verde,168,numeric,regional_formula_block_order,260,270,271
+residential_fixed_connections_2026m09,11,267,Puerto Octay,11302,O'Higgins,252,numeric,regional_formula_block_order,260,270,271
+residential_fixed_connections_2026m09,11,268,Puerto Varas,11402,Río Ibáñez,600,numeric,regional_formula_block_order,260,270,271
+residential_fixed_connections_2026m09,11,269,Puqueldón,11303,Tortel,46,numeric,regional_formula_block_order,260,270,271
+residential_fixed_connections_2026m09,12,272,Queilén,12202,Antártica,,blank,regional_formula_block_order,272,282,283
+residential_fixed_connections_2026m09,12,273,Quellón,12201,Cabo de Hornos,403,numeric,regional_formula_block_order,272,282,283
+residential_fixed_connections_2026m09,12,274,Quemchi,12102,Laguna Blanca,35,numeric,regional_formula_block_order,272,282,283
+residential_fixed_connections_2026m09,12,275,Quinchao,12401,Natales,8073,numeric,regional_formula_block_order,272,282,283
+residential_fixed_connections_2026m09,12,276,Río Negro,12301,Porvenir,1998,numeric,regional_formula_block_order,272,282,283
+residential_fixed_connections_2026m09,12,277,San Juan de la Costa,12302,Primavera,89,numeric,regional_formula_block_order,272,282,283
+residential_fixed_connections_2026m09,12,278,San Pablo,12101,Punta Arenas,42065,numeric,regional_formula_block_order,272,282,283
+residential_fixed_connections_2026m09,12,279,Sin clasificación,12103,Río Verde,50,numeric,regional_formula_block_order,272,282,283
+residential_fixed_connections_2026m09,12,280,,12104,San Gregorio,105,numeric,regional_formula_block_order,272,282,283
+residential_fixed_connections_2026m09,12,281,Aisén,12303,Timaukel,68,numeric,regional_formula_block_order,272,282,283
+residential_fixed_connections_2026m09,12,282,Chile Chico,12402,Torres del Paine,203,numeric,regional_formula_block_order,272,282,283
+residential_fixed_connections_2026m09,13,284,Cochrane,13502,Alhué,2802,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,285,Coyhaique,13402,Buin,21028,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,286,Guaitecas,13403,Calera de Tango,3676,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,287,Lago Verde,13102,Cerrillos,22191,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,288,O'Higgins,13103,Cerro Navia,27812,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,289,Río Ibáñez,13301,Colina,39710,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,290,Tortel,13104,Conchalí,29268,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,291,Sin clasificación,13503,Curacaví,4196,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,292,,13105,El Bosque,36559,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,293,Antártica,13602,El Monte,6656,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,294,Cabo de Hornos,13106,Estación Central,52606,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,295,Laguna Blanca,13107,Huechuraba,26493,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,296,Natales,13108,Independencia,31727,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,297,Porvenir,13603,Isla de Maipo,6379,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,298,Primavera,13109,La Cisterna,33944,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,299,Punta Arenas,13110,La Florida,115302,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,300,Río Verde,13111,La Granja,24793,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,301,San Gregorio,13112,La Pintana,16724,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,302,Timaukel,13113,La Reina,27220,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,303,Torres del Paine,13302,Lampa,22532,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,304,,13114,Las Condes,110767,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,305,Alhué,13115,Lo Barnechea,29018,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,306,Buin,13116,Lo Espejo,15269,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,307,Calera de Tango,13117,Lo Prado,21727,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,308,Cerrillos,13118,Macul,40259,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,309,Cerro Navia,13119,Maipú,143438,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,310,Colina,13504,María Pinto,410,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,311,Conchalí,13501,Melipilla,19344,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,312,Curacaví,13120,Ñuñoa,102630,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,313,El Bosque,13604,Padre Hurtado,21048,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,314,El Monte,13404,Paine,8147,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,315,Estación Central,13121,Pedro Aguirre Cerda,22391,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,316,Huechuraba,13605,Peñaflor,23321,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,317,Independencia,13122,Peñalolén,55241,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,318,Isla de Maipo,13202,Pirque,4369,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,319,La Cisterna,13123,Providencia,62750,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,320,La Florida,13124,Pudahuel,55930,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,321,La Granja,13201,Puente Alto,139695,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,322,La Pintana,13125,Quilicura,48639,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,323,La Reina,13126,Quinta Normal,33617,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,324,Lampa,13127,Recoleta,36083,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,325,Las Condes,13128,Renca,33085,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,326,Lo Barnechea,13401,San Bernardo,67851,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,327,Lo Espejo,13129,San Joaquín,25309,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,328,Lo Prado,13203,San José de Maipo,2166,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,329,Macul,13130,San Miguel,52641,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,330,Maipú,13505,San Pedro,606,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,331,María Pinto,13131,San Ramón,14730,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,332,Melipilla,13101,Santiago,195262,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,333,Ñuñoa,13601,Talagante,15307,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,334,Padre Hurtado,13303,Tiltil,3391,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,13,335,Paine,13132,Vitacura,31798,numeric,regional_formula_block_order,284,336,337
+residential_fixed_connections_2026m09,14,338,Peñalolén,14102,Corral,516,numeric,regional_formula_block_order,338,349,350
+residential_fixed_connections_2026m09,14,339,Pirque,14202,Futrono,1756,numeric,regional_formula_block_order,338,349,350
+residential_fixed_connections_2026m09,14,340,Providencia,14201,La Unión,8808,numeric,regional_formula_block_order,338,349,350
+residential_fixed_connections_2026m09,14,341,Pudahuel,14203,Lago Ranco,1014,numeric,regional_formula_block_order,338,349,350
+residential_fixed_connections_2026m09,14,342,Puente Alto,14103,Lanco,2755,numeric,regional_formula_block_order,338,349,350
+residential_fixed_connections_2026m09,14,343,Quilicura,14104,Los Lagos,2569,numeric,regional_formula_block_order,338,349,350
+residential_fixed_connections_2026m09,14,344,Quinta Normal,14105,Máfil,1198,numeric,regional_formula_block_order,338,349,350
+residential_fixed_connections_2026m09,14,345,Recoleta,14106,Mariquina,4020,numeric,regional_formula_block_order,338,349,350
+residential_fixed_connections_2026m09,14,346,Renca,14107,Paillaco,3102,numeric,regional_formula_block_order,338,349,350
+residential_fixed_connections_2026m09,14,347,San Bernardo,14108,Panguipulli,5256,numeric,regional_formula_block_order,338,349,350
+residential_fixed_connections_2026m09,14,348,San Joaquín,14204,Río Bueno,5744,numeric,regional_formula_block_order,338,349,350
+residential_fixed_connections_2026m09,14,349,San José de Maipo,14101,Valdivia,48338,numeric,regional_formula_block_order,338,349,350
+residential_fixed_connections_2026m09,15,351,San Pedro,15101,Arica,56236,numeric,regional_formula_block_order,351,354,355
+residential_fixed_connections_2026m09,15,352,San Ramón,15102,Camarones,57,numeric,regional_formula_block_order,351,354,355
+residential_fixed_connections_2026m09,15,353,Santiago,15202,General Lagos,1004,numeric,regional_formula_block_order,351,354,355
+residential_fixed_connections_2026m09,15,354,Talagante,15201,Putre,85,numeric,regional_formula_block_order,351,354,355
+residential_fixed_connections_2026m09,16,356,Vitacura,16102,Bulnes,3743,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,357,Sin clasificación,16101,Chillán,54055,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,358,,16103,Chillán Viejo,10402,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,359,Corral,16202,Cobquecura,837,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,360,Futrono,16203,Coelemu,2835,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,361,La Unión,16302,Coihueco,1520,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,362,Lago Ranco,16104,El Carmen,701,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,363,Lanco,16204,Ninhue,369,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,364,Los Lagos,16303,Ñiquén,372,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,365,Mafil,16105,Pemuco,903,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,366,Mariquina,16106,Pinto,2500,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,367,Paillaco,16205,Portezuelo,330,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,368,Panguipulli,16107,Quillón,3304,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,369,Río Bueno,16201,Quirihue,987,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,370,Valdivia,16206,Ránquil,672,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,371,,16301,San Carlos,9469,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,372,Arica,16304,San Fabián,721,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,373,Camarones,16108,San Ignacio,1304,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,374,General Lagos,16305,San Nicolás,659,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,375,Putre,16207,Trehuaco,477,numeric,regional_formula_block_order,356,376,377
+residential_fixed_connections_2026m09,16,376,,16109,Yungay,2753,numeric,regional_formula_block_order,356,376,377

@@ -1,0 +1,5 @@
+dataset,period,source_url,sha256,bytes
+fixed,2026-09,https://www.subtel.gob.cl/wp-content/uploads/2026/12/1_SERIES_CONEXIONES_INTERNET_FIJA_SEP26_091126.xlsx,b8517a797fb3581f51547414ae481d624c1208ccf28ead56c2ab74cfa2f5c1c4,1591975
+mobile,2026-09,https://www.subtel.gob.cl/wp-content/uploads/2026/12/2_SERIES_CONEXIONES_INTERNET_MOVIL_SEP26_091126.xlsx,e5922bf305e604ba848fd78d5af41379f8122729c01ad73eabce1edd871a4c91,558932
+mobile_traffic,2026-09,https://www.subtel.gob.cl/wp-content/uploads/2026/12/3_SERIES_TRAFICO_DATOS_MOVILES_SEP26_091126.xlsx,df9d9820983e19dc302085f22f8264dcdc8c0a781633eef642fa2613ff085796,182514
+fixed_traffic,2026-09,https://www.subtel.gob.cl/wp-content/uploads/2026/12/3_SERIES_TRAFICO_DATOS_FIJOS_SEP26_091126.xlsx,815b917acdea9dfa34dee1683008aa73ac18b14abb12cc279ef01126b471c5b9,192188
