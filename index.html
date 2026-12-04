@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Chile Digital Inclusion</title>
+  <title>Conectividad e infraestructura digital en Chile | TechScope Chile</title>
   <meta name="description" content="Observatorio comunal de inclusión digital en Chile con Censo 2024, SUBTEL, CASEN, infraestructura móvil y Ookla Open Data.">
   <link rel="preconnect" href="https://unpkg.com">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIINfQ3ynxNVZB9cfE0q4Jm9MZQnMDJ7G3s=" crossorigin="">
-  <link rel="stylesheet" href="assets/dashboard.css?v=20261203">
+  <link rel="stylesheet" href="assets/dashboard.css?v=20261203-comparison2">
 </head>
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <p class="eyebrow">Chile Digital Inclusion</p>
-      <h1>¿Cómo avanza la conectividad digital en Chile?</h1>
+      <a class="platform-back" href="https://selguetagodoy.github.io/techscope-chile/">← Volver a TechScope Chile</a>
+      <p class="eyebrow">TechScope Chile · Chile Digital Inclusion</p>
+      <h1>Conectividad e infraestructura digital en Chile</h1>
       <p>Una lectura territorial de la brecha digital que separa acceso, tipo de conexión, equipamiento, contexto social, presencia observable de redes móviles y desempeño de red. La unidad principal de esta vista son las 346 comunas de Chile.</p>
     </div>
   </header>
@@ -33,8 +34,13 @@
         <article class="panel trend-panel"><div class="panel-header"><h2>Calidad de conexión observada</h2><label for="trend-metric">Métrica de Internet móvil</label><select id="trend-metric"><option value="download_mbps_test_weighted">Descarga (Mbps)</option><option value="upload_mbps_test_weighted">Subida (Mbps)</option><option value="latency_ms_test_weighted">Latencia (ms)</option></select></div><div id="trend-quality" class="trend-chart">Cargando serie…</div><p class="trend-note">Ookla: media de tiles ponderada por tests; todas las tecnologías móviles, no solo 5G.</p><a class="trend-link" href="data/ookla/chile_2024q1_2026q3_longitudinal.csv" download>Descargar serie trimestral CSV</a></article>
       </div>
     </section>
+    <section class="insight-strip" aria-label="Claves del corte septiembre 2026">
+      <article><h3>Adopción móvil</h3><p>El 5G supera al 4G por 61.914 conexiones en septiembre de 2026. <a href="data/subtel_sector_series/mobile_4g_5g_convergence_monthly.csv">Serie SUBTEL</a>.</p></article>
+      <article><h3>Calidad observada</h3><p>La velocidad de descarga móvil y la adopción 5G son indicadores distintos. Ookla mide todas las tecnologías móviles donde hubo tests, no cobertura 5G.</p></article>
+      <article><h3>Brecha territorial</h3><p>La estimación SUBTEL de internet fija para hogares urbanos supera a la rural por 50,8 puntos porcentuales. <a href="data/subtel_sector_2026/sector_snapshot_2026q3.csv">Datos sectoriales</a>.</p></article>
+    </section>
     <div id="explorar" class="section-heading"><div><p class="eyebrow dark">Explorador territorial</p><h2>Compara las comunas de Chile</h2></div><p>Selecciona una métrica, período y región. Los datos ausentes se muestran como N/D; los registros 5G son de marzo de 2025.</p></div>
-    <div class="quick-actions" aria-label="Accesos rápidos"><button type="button" data-metric="ookla_mobile_download_mbps_2026q3">Velocidad móvil</button><button type="button" data-metric="mobile_5g_operators_present_2025m03">Presencia 5G</button><button type="button" data-metric="ookla_fixed_download_mbps_2026q3">Velocidad fija</button><button type="button" data-metric="hogares_sin_internet_pct">Brecha de acceso</button></div>
+    <div class="quick-actions" aria-label="Accesos rápidos"><button type="button" data-metric="ookla_mobile_download_mbps_2026q3">Velocidad móvil</button><button type="button" data-metric="mobile_5g_operators_present_2025m03">Registros 5G · mar 2025</button><button type="button" data-metric="ookla_fixed_download_mbps_2026q3">Velocidad fija</button><button type="button" data-metric="hogares_sin_internet_pct">Brecha de acceso</button></div>
     <div class="toolbar">
       <div class="toolbar-group">
         <div>
@@ -215,7 +221,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-  <script src="assets/dashboard.js?v=20261203"></script>
+  <script src="assets/dashboard.js?v=20261203-comparison2"></script>
   <script src="assets/connectivity-trends.js?v=20261203"></script>
 </body>
 </html>
