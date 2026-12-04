@@ -8,6 +8,37 @@ const axisNumber=v=>Math.abs(v)>=1e6?f(v/1e6,1)+' M':f(v,Number.isInteger(v)?0:1
 const periodLabel=p=>/Q[1-4]$/i.test(p)?p.slice(-1)+'T '+p.slice(2,4):p.slice(0,4);
 const month=p=>{const [y,m]=p.split('-').map(Number);return new Intl.DateTimeFormat('es-CL',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,1)));};
 const sorted=rows=>[...rows].sort((a,b)=>a.period.localeCompare(b.period));
+
+// Standalone SVG/PNG: preserve the plotted geometry, inline computed chart styles and add provenance.
+function attachChartExport(el,svg,title,source,note){
+ const ns='http://www.w3.org/2000/svg',make=(tag,attrs={})=>{const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));return node;};
+ const wrapText=(value,max=112)=>{const lines=[];let line='';for(const word of String(value||'').split(/\s+/)){if(line&&line.length+word.length+1>max){lines.push(line);line=word;}else line+=(line?' ':'')+word;}if(line)lines.push(line);return lines;};
+ function build(){
+  const vb=svg.viewBox.baseVal, width=1200, pad=48, chartW=width-pad*2, chartH=chartW*vb.height/vb.width;
+  const titles=wrapText(title,64), notes=wrapText(note,118), sources=wrapText(source,118);
+  const top=76+titles.length*37, height=top+chartH+24+(notes.length+sources.length)*23+48;
+  const out=make('svg',{xmlns:ns,width,height,viewBox:'0 0 '+width+' '+height});
+  out.append(make('rect',{width,height,fill:'#f7f6f2'}));
+  const text=(str,x,y,size,color,weight='400')=>{const t=make('text',{x,y,'font-family':'Arial, sans-serif','font-size':size,fill:color,'font-weight':weight});t.textContent=str;out.append(t);};
+  text('TECHSCOPE CHILE  /  OBSERVATORIO DE CONECTIVIDAD',pad,36,15,'#087e78','700');
+  titles.forEach((line,i)=>text(line,pad,76+i*37,30,'#101d30','700'));
+  const copy=svg.cloneNode(true);
+  const original=[svg,...svg.querySelectorAll('*')],cloned=[copy,...copy.querySelectorAll('*')];
+  const props=['fill','stroke','stroke-width','stroke-dasharray','stroke-linecap','stroke-linejoin','opacity','fill-opacity','stroke-opacity','font-size','font-weight','text-anchor','dominant-baseline'];
+  original.forEach((node,i)=>{const c=getComputedStyle(node);for(const prop of props){const val=c.getPropertyValue(prop);if(val)cloned[i].style.setProperty(prop,val);}cloned[i].style.fontFamily='Arial, sans-serif';});
+  copy.setAttribute('x',pad);copy.setAttribute('y',top);copy.setAttribute('width',chartW);copy.setAttribute('height',chartH);out.append(copy);
+  let y=top+chartH+30;out.append(make('line',{x1:pad,x2:width-pad,y1:y-18,y2:y-18,stroke:'#bac7c7'}));
+  for(const line of [...sources,...notes]){text(line,pad,y,16,'#536273');y+=23;}
+  text('selguetagodoy.github.io/techscope-chile/conectividad/',pad,height-18,14,'#164e63');
+  return {xml:new XMLSerializer().serializeToString(out),width,height};
+ }
+ const actions=document.createElement('div');actions.className='chart-export-actions';actions.setAttribute('role','group');actions.setAttribute('aria-label','Exportar gráfico');
+ const feedback=document.createElement('span');feedback.setAttribute('role','status');
+ const save=(blob,name)=>{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+ const stem='techscope-'+el.id.replace(/^trend-/,'');
+ for(const format of ['SVG','PNG']){const b=document.createElement('button');b.type='button';b.textContent='Descargar '+format;b.onclick=async()=>{b.disabled=true;feedback.textContent='';try{const {xml,width,height}=build(),blob=new Blob([xml],{type:'image/svg+xml;charset=utf-8'});if(format==='SVG'){save(blob,stem+'.svg');return;}const url=URL.createObjectURL(blob);try{const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});const canvas=document.createElement('canvas');canvas.width=Math.round(width*2);canvas.height=Math.round(height*2);const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!png)throw Error('PNG no disponible');save(png,stem+'.png');}finally{URL.revokeObjectURL(url);}}catch(err){feedback.textContent='No se pudo exportar el gráfico.';}finally{b.disabled=false;}};actions.append(b);}actions.append(feedback);el.append(actions);
+}
+
 const chart=(id,rows,series,options={})=>{
  const el=document.getElementById(id);el.replaceChildren();
  rows=sorted(rows);
@@ -36,6 +67,7 @@ const chart=(id,rows,series,options={})=>{
  svg.append('line').attr('x1',lx).attr('x2',lx+13).attr('y1',12).attr('y2',12).attr('stroke',s.color).attr('stroke-width',3);
  svg.append('text').attr('x',lx+19).attr('y',16).attr('fill',s.color).attr('font-weight','600').attr('font-size',11).text(label+' '+f(last[s.key],1));
  });
+ attachChartExport(el,svg.node(),id==='trend-adoption'?'Evolución de conexiones 4G y 5G':series[0].label+' · Internet móvil',id==='trend-adoption'?'Fuente: SUBTEL, series de conexiones móviles.':'Fuente: Ookla Open Data, serie nacional ponderada por tests.',(id==='trend-adoption'?'Conexiones, no personas únicas. Valores en millones. ':'Mediciones voluntarias; no representan exclusivamente 5G. ')+rows[0].period+' — '+rows.at(-1).period);
  const details=document.createElement('details');details.className='chart-data';const summary=document.createElement('summary');summary.textContent='Consultar tabla de datos';details.append(summary);
  const wrap=document.createElement('div');wrap.className='chart-data-scroll';const table=document.createElement('table');
  const head=table.createTHead().insertRow();for(const label of ['Período',...series.map(s=>s.label)]){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th);}
