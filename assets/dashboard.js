@@ -248,17 +248,28 @@ function updateSectorKPIs() {
   document.getElementById('kpi-sector-rural-fixed').textContent = formatValue(sectorValue('fixed_household_penetration_rural'), { digits: 1, unit: '%' });
 }
 
+function currentQuarter() {
+  return document.getElementById('quarter-filter')?.value || '2026q3';
+}
+function quarterLabel(q) {
+  return q.replace(/^(\d{4})q(\d)$/, 'Q$2 $1');
+}
+function observedTests(d, indicator = selectedIndicator) {
+  const match = indicator.match(/^ookla_(fixed|mobile)_.*_(2026q[123])$/);
+  return match && d ? n(d['ookla_'+match[1]+'_tests_'+match[2]]) : null;
+}
+function sampleValue(d, indicator) {
+  if (!d) return null;
+  const tests = observedTests(d, indicator);
+  const min = Number(document.getElementById('tests-filter')?.value || 0);
+  if (indicator.startsWith('ookla_') && (tests === null || tests <= 0 || tests < min)) return null;
+  return n(d[indicator]);
+}
 function filteredValue(d) {
   if (!d) return null;
   const region = document.getElementById('region-filter')?.value || '';
   if (region && String(d.region) !== region) return null;
-  const match = selectedIndicator.match(/^ookla_(fixed|mobile)_.*_(2026q[123])$/);
-  if (match) {
-    const tests = n(d['ookla_'+match[1]+'_tests_'+match[2]]);
-    const threshold = Number(document.getElementById('tests-filter')?.value || 0);
-    if (tests === null || tests <= 0 || tests < threshold) return null;
-  }
-  return n(d[selectedIndicator]);
+  return sampleValue(d, selectedIndicator);
 }
 function indicatorValues() {
   return master.map(filteredValue).filter(v => v !== null);
@@ -275,7 +286,7 @@ function setupFilters() {
   for(const [value,name] of opts) region.add(new Option(name,value));
   const dl=document.getElementById('communes-list');
   for(const d of master) {const o=document.createElement('option');o.value=d.comuna_nombre;dl.append(o);}
-  const refresh=()=>{renderMap(window.__geojson);renderRanking();if(selectedCommuneCode!==null)updateDetail(selectedCommuneCode);};
+  const refresh=()=>{renderMap(window.__geojson);renderRanking();if(selectedCommuneCode!==null)updateDetail(selectedCommuneCode);renderComparison();};
   for(const id of ['region-filter','tests-filter','rank-order','rank-limit'])document.getElementById(id).addEventListener('change',refresh);
   document.getElementById('quarter-filter').addEventListener('change',e=>{
     if(!selectedIndicator.startsWith('ookla_'))selectedIndicator='ookla_mobile_download_mbps_2026q3';
@@ -287,7 +298,7 @@ function setupFilters() {
     selectedIndicator=b.dataset.metric.replace(/2026q3$/,q);document.getElementById('indicator').value=selectedIndicator;refresh();
   }));
   document.getElementById('export-filtered').addEventListener('click',()=>{
-    const rows=rankedRows().map((d,i)=>({rank:i+1,commune_code:d.comuna,commune:d.comuna_nombre,region:d.region_nombre,indicator:selectedIndicator,value:d._v,unit:indicators[selectedIndicator].unit}));
+    const rows=rankedRows().map((d,i)=>({rank:i+1,commune_code:d.comuna,commune:d.comuna_nombre,region:d.region_nombre,indicator:selectedIndicator,value:d._v,unit:indicators[selectedIndicator].unit,period:selectedIndicator.match(/2026q[123]|2026m09|2025m03$/)?.[0] || 'ver metodología',tests:observedTests(d)??'',min_tests:selectedIndicator.startsWith('ookla_')?Number(document.getElementById('tests-filter').value):'',region_filter:document.getElementById('region-filter').value||'Chile'}));
     if(!rows.length)return;
     const a=document.createElement('a');const url=URL.createObjectURL(new Blob(['\uFEFF'+d3.csvFormat(rows)],{type:'text/csv;charset=utf-8'}));
     a.href=url;a.download=selectedIndicator+'_filtrado.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -345,7 +356,9 @@ function popupHTML(code) {
   return `
     <strong>${d.comuna_nombre}</strong><br>
     ${d.region_nombre}<br><br>
-    ${spec.label}: <strong>${formatValue(n(d[selectedIndicator]), spec)}</strong><br>
+    ${spec.label}: <strong>${formatValue(filteredValue(d), spec)}</strong><br>
+    ${filteredValue(d) === null ? 'Sin dato válido para los filtros seleccionados.<br>' : ''}
+    ${selectedIndicator.startsWith('ookla_') ? 'Tests observados: '+formatInt(observedTests(d))+'<br>' : ''}
     Hogares: ${formatInt(d.hogares_total)}<br>
     Sin Internet: ${formatValue(n(d.hogares_sin_internet_pct), indicators.hogares_sin_internet_pct)}<br>
     Internet fija: ${formatValue(n(d.hogares_con_internet_fija_pct), indicators.hogares_con_internet_fija_pct)}<br>
@@ -384,17 +397,19 @@ function renderRanking() {
   const order=document.getElementById('rank-order').value;
   document.getElementById('ranking-title').textContent=order==='desc'?'Mayor valor':order==='asc'?'Menor valor':spec.higherConcern?'Mayor presión observada':'Menor desempeño / disponibilidad';
   document.getElementById('ranking-subtitle').textContent=spec.label;
-  document.getElementById('filter-status').textContent=all.length+' comunas con datos válidos · '+rows.length+' en ranking';
+  const region = document.getElementById('region-filter').value;
+  const universe = master.filter(d => !region || String(d.region) === region).length;
+  document.getElementById('filter-status').textContent=all.length+' de '+universe+' comunas con datos válidos · '+rows.length+' en ranking · '+(universe-all.length)+' sin dato válido o excluidas por filtro';
   document.getElementById('export-filtered').disabled=!all.length;
   document.getElementById('ranking-body').innerHTML = rows.map((d, i) => `
     <tr data-code="${d.comuna}" tabindex="0" aria-label="Ver ficha de ${escapeFinanceText(d.comuna_nombre)}">
       <td>${i + 1}</td>
       <td>${d.comuna_nombre}<br><small>${d.region_nombre}</small></td>
-      <td class="value-cell">${formatValue(d._v, spec)}</td>
+      <td class="value-cell">${formatValue(d._v, spec)}${selectedIndicator.startsWith('ookla_') ? '<br><small>'+formatInt(observedTests(d))+' tests</small>' : ''}</td>
     </tr>
-  `).join('');
+  `).join('') || '<tr><td colspan="3">No hay comunas con datos válidos para los filtros seleccionados.</td></tr>';
 
-  document.querySelectorAll('#ranking-body tr').forEach(tr => {
+  document.querySelectorAll('#ranking-body tr[data-code]').forEach(tr => {
     tr.addEventListener('click', () => focusCommune(Number(tr.dataset.code)));
     tr.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){e.preventDefault();focusCommune(Number(tr.dataset.code));} });
   });
@@ -404,7 +419,10 @@ function updateDetail(code) {
   const d = byCode.get(Number(code));
   if (!d) return;
   document.getElementById('detail-title').textContent = `${d.comuna_nombre} · ${d.region_nombre}`;
+  const q = currentQuarter();
+  const label = quarterLabel(q);
   const items = [
+    ['Indicador seleccionado · '+indicators[selectedIndicator].label, formatValue(filteredValue(d), indicators[selectedIndicator])],
     ['Hogares', formatInt(d.hogares_total)],
     ['Sin Internet', formatValue(n(d.hogares_sin_internet_pct), indicators.hogares_sin_internet_pct)],
     ['Dependencia móvil', formatValue(n(d.hogares_trampa_movil_pct), indicators.hogares_trampa_movil_pct)],
@@ -425,10 +443,10 @@ function updateDetail(code) {
     ['Conexiones fijas residenciales', formatInt(d.subtel_fixed_connections_residential_2026m09)],
     ['Operadores RedAcceso público', formatInt(d.fixed_access_public_operators_present)],
     ['Capas RedAcceso públicas', formatInt(d.fixed_access_public_layers_present)],
-    ['Ookla fijo · Q3 2026', formatValue(n(d.ookla_fixed_download_mbps_2026q3), indicators.ookla_fixed_download_mbps_2026q3)],
-    ['Ookla móvil · Q3 2026', formatValue(n(d.ookla_mobile_download_mbps_2026q3), indicators.ookla_mobile_download_mbps_2026q3)],
-    ['Tests fijo', formatInt(d.ookla_fixed_tests_2026q3)],
-    ['Tests móvil', formatInt(d.ookla_mobile_tests_2026q3)],
+    ['Ookla fijo · '+label, formatValue(sampleValue(d,'ookla_fixed_download_mbps_'+q), indicators['ookla_fixed_download_mbps_'+q])],
+    ['Ookla móvil · '+label, formatValue(sampleValue(d,'ookla_mobile_download_mbps_'+q), indicators['ookla_mobile_download_mbps_'+q])],
+    ['Tests fijo · '+label, formatInt(d['ookla_fixed_tests_'+q])],
+    ['Tests móvil · '+label, formatInt(d['ookla_mobile_tests_'+q])],
   ];
   document.getElementById('detail-grid').innerHTML = items.map(([label, value]) =>
     `<div class="detail-item"><span>${label}</span><strong>${value}</strong></div>`
@@ -462,7 +480,58 @@ function populateIndicatorSelect() {
     if(q)document.getElementById('quarter-filter').value=q[0];
     renderMap(window.__geojson);
     renderRanking();
+    if(selectedCommuneCode!==null)updateDetail(selectedCommuneCode);
+    renderComparison();
   });
+}
+
+function setupComparison() {
+  const detail = document.querySelector('.panel.detail');
+  if (!detail || document.getElementById('territorial-comparison')) return;
+  const section = document.createElement('section');
+  section.className='panel detail';
+  section.id='territorial-comparison';
+  section.style.marginTop='18px';
+  section.innerHTML='<h2>Comparador territorial</h2><p>Selecciona dos comunas para comparar el mismo indicador y período. La comparación admite comunas de regiones distintas; respeta el mínimo de tests, no el filtro regional del mapa.</p><div class="toolbar-group"><div><label for="compare-a">Comuna A</label><select id="compare-a"></select></div><div><label for="compare-b">Comuna B</label><select id="compare-b"></select></div><div><button id="compare-current" type="button">Usar comuna seleccionada como A</button></div></div><p id="comparison-status" class="status" aria-live="polite"></p><div id="comparison-result" class="detail-grid"></div>';
+  detail.after(section);
+  const rows = [...master].sort((a,b)=>String(a.comuna_nombre).localeCompare(String(b.comuna_nombre),'es'));
+  for (const id of ['compare-a','compare-b']) {
+    const select=document.getElementById(id);
+    select.add(new Option('Seleccionar comuna',''));
+    for(const d of rows) select.add(new Option(d.comuna_nombre+' · '+d.region_nombre,String(Number(d.comuna))));
+    select.addEventListener('change',renderComparison);
+  }
+  document.getElementById('compare-a').value=String(selectedCommuneCode??'');
+  document.getElementById('compare-current').addEventListener('click',()=>{
+    document.getElementById('compare-a').value=String(selectedCommuneCode??'');
+    renderComparison();
+  });
+  renderComparison();
+}
+function renderComparison() {
+  const result=document.getElementById('comparison-result');
+  if(!result)return;
+  const status=document.getElementById('comparison-status');
+  const a=byCode.get(Number(document.getElementById('compare-a').value));
+  const b=byCode.get(Number(document.getElementById('compare-b').value));
+  result.replaceChildren();
+  const spec=indicators[selectedIndicator];
+  status.textContent=spec.label;
+  if(!a||!b){status.textContent+=' · Selecciona dos comunas.';return;}
+  if(Number(a.comuna)===Number(b.comuna)){status.textContent+=' · Selecciona dos comunas diferentes.';return;}
+  const va=sampleValue(a,selectedIndicator), vb=sampleValue(b,selectedIndicator);
+  const add=(label,value,note)=>{
+    const div=document.createElement('div');div.className='detail-item';
+    const l=document.createElement('span');l.textContent=label;
+    const v=document.createElement('strong');v.textContent=value;
+    div.append(l,v);
+    if(note){const n=document.createElement('small');n.textContent=note;div.append(n);}
+    result.append(div);
+  };
+  for(const [d,v] of [[a,va],[b,vb]]) add(d.comuna_nombre+' · '+d.region_nombre,formatValue(v,spec),selectedIndicator.startsWith('ookla_')?formatInt(observedTests(d))+' tests observados':'');
+  const delta=va===null||vb===null?null:va-vb;
+  const deltaSpec={...spec,unit:spec.unit==='%'?' pp':spec.unit===' de 4'?' operadores':spec.unit};
+  add('Diferencia A − B',delta===null?'N/D':(delta>0?'+':'')+formatValue(delta,deltaSpec),delta===null?'Datos insuficientes para comparar.':'Diferencia absoluta en la unidad del indicador.');
 }
 
 function setupSearch() {
@@ -495,7 +564,8 @@ async function init() {
     renderMap(geojson);
     renderRanking();
     const first = master.find(d => d.comuna_nombre === 'Santiago') || master[0];
-    if (first) updateDetail(Number(first.comuna));
+    if (first) { selectedCommuneCode=Number(first.comuna); updateDetail(selectedCommuneCode); }
+    setupComparison();
   } catch (err) {
     console.error(err);
     document.getElementById('data-status').textContent = `Error cargando datos: ${err.message}`;
