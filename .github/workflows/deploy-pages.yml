@@ -2,6 +2,19 @@ name: Deploy Chile Digital Inclusion Pages
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'assets/**'
+      - 'geo/**'
+      - 'data/communal_master/**'
+      - 'data/subtel_sector_2026/**'
+      - 'data/subtel_sector_series/**'
+      - 'data/fixed_infrastructure_2026/**'
+      - 'data/subtel_longitudinal/**'
+      - 'data/economics/**'
+      - '.github/workflows/deploy-pages.yml'
 
 permissions:
   contents: read
@@ -21,15 +34,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
+      - name: Verify dashboard assets
+        run: |
+          node --check assets/dashboard.js
+          python scripts/validate_public_release.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
-
+      - name: Prepare public static files
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r assets data geo _site/
+          touch _site/.nojekyll
       - name: Upload static site
         uses: actions/upload-pages-artifact@v4
         with:
-          path: '.'
-
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
