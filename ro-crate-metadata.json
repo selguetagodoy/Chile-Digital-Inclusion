@@ -15,7 +15,7 @@
       "@id": "./",
       "@type": "Dataset",
       "name": "Chile Digital Inclusion",
-      "description": "Communal dataset on digital inclusion, household connectivity, broadband, fixed and mobile infrastructure, education connectivity and observed network performance across Chile.",
+      "description": "Communal dataset on digital inclusion, household connectivity, broadband, fixed and mobile infrastructure, education connectivity and observed network performance across Chile. Current working tree includes the September 2026 SUBTEL administrative series; the archived Zenodo version is a separate historical snapshot.",
       "datePublished": "2026-09-23",
       "version": "0.1.0",
       "identifier": "https://doi.org/10.5281/zenodo.22921191",
@@ -104,8 +104,30 @@
         },
         {
           "@id": "data/sector_strategy_2026/official_strategic_events_2026.csv"
+        },
+        {
+          "@id": "data/subtel_sector_2026/sector_snapshot_2026q3.csv"
+        },
+        {
+          "@id": "data/subtel_sector_series/sector_core_monthly_long.csv"
+        },
+        {
+          "@id": "data/fixed_infrastructure_2026/commune_fixed_connections_2026_09.csv"
+        },
+        {
+          "@id": "data/subtel_sector_series/source_manifest_2026_09.csv"
+        },
+        {
+          "@id": "data/fixed_infrastructure_2026/source_alignment_qa_2026_09.csv"
+        },
+        {
+          "@id": "data/fixed_infrastructure_2026/source_row_mapping_2026_09.csv"
+        },
+        {
+          "@id": "data/subtel_sector_series/market_dynamics_comparisons_2024_2026.csv"
         }
-      ]
+      ],
+      "dateModified": "2026-12-03"
     },
     {
       "@id": "https://selguetagodoy.github.io/#person",
@@ -172,28 +194,28 @@
       "@type": "File",
       "name": "communal-master-integrated",
       "encodingFormat": "text/csv",
-      "contentSize": "261368 B"
+      "contentSize": "327439"
     },
     {
       "@id": "data/metadata/communal_master_dictionary.csv",
       "@type": "File",
       "name": "communal-master-dictionary",
       "encodingFormat": "text/csv",
-      "contentSize": "41651 B"
+      "contentSize": "51905"
     },
     {
       "@id": "data/metadata/layer_catalog.csv",
       "@type": "File",
       "name": "layer-catalog",
       "encodingFormat": "text/csv",
-      "contentSize": "7928 B"
+      "contentSize": "10027"
     },
     {
       "@id": "data/source_registry.csv",
       "@type": "File",
       "name": "source-registry",
       "encodingFormat": "text/csv",
-      "contentSize": "3689 B"
+      "contentSize": "4460"
     },
     {
       "@id": "data/ookla/chile_2026q2_summary.csv",
@@ -214,7 +236,7 @@
       "@type": "File",
       "name": "commune-geometries",
       "encodingFormat": "application/geo+json",
-      "contentSize": "8692983 B"
+      "contentSize": "8692983"
     },
     {
       "@id": "CITATION.md",
@@ -233,49 +255,98 @@
       "@type": "File",
       "name": "subtel-internet-use-by-age-2025",
       "encodingFormat": "text/csv",
-      "contentSize": "825 B"
+      "contentSize": "825"
     },
     {
       "@id": "data/ookla/chile_2026q3_summary.csv",
       "@type": "File",
       "name": "ookla-national-2026q3",
       "encodingFormat": "text/csv",
-      "contentSize": "847 B"
+      "contentSize": "847"
     },
     {
       "@id": "data/ookla/territorial/chile_2026q3_communes.csv",
       "@type": "File",
       "name": "ookla-communal-2026q3",
       "encodingFormat": "text/csv",
-      "contentSize": "108961 B"
+      "contentSize": "108961"
     },
     {
       "@id": "data/economics/telecom_financials_2024_2026.csv",
       "@type": "File",
       "name": "telecom-financials-2024-2026",
       "encodingFormat": "text/csv",
-      "contentSize": "6944 B"
+      "contentSize": "6944"
     },
     {
       "@id": "data/sector_strategy_2026/operator_market_traffic_bridge_2025_2026.csv",
       "@type": "File",
       "name": "telecom-operator-market-traffic-2025-2026",
       "encodingFormat": "text/csv",
-      "contentSize": "3291 B"
+      "contentSize": "3291"
     },
     {
       "@id": "data/sector_strategy_2026/coquimbo_resilience_ookla_q3_2026.csv",
       "@type": "File",
       "name": "telecom-resilience-quality-coquimbo-2026q3",
       "encodingFormat": "text/csv",
-      "contentSize": "2905 B"
+      "contentSize": "2905"
     },
     {
       "@id": "data/sector_strategy_2026/official_strategic_events_2026.csv",
       "@type": "File",
       "name": "telecom-official-strategic-events-2026",
       "encodingFormat": "text/csv",
-      "contentSize": "5574 B"
+      "contentSize": "5574"
+    },
+    {
+      "@id": "data/subtel_sector_2026/sector_snapshot_2026q3.csv",
+      "@type": "File",
+      "name": "subtel-sector-snapshot-2026q3",
+      "encodingFormat": "text/csv",
+      "contentSize": "4528"
+    },
+    {
+      "@id": "data/subtel_sector_series/sector_core_monthly_long.csv",
+      "@type": "File",
+      "name": "subtel-sector-longitudinal",
+      "encodingFormat": "text/csv",
+      "contentSize": "198370"
+    },
+    {
+      "@id": "data/fixed_infrastructure_2026/commune_fixed_connections_2026_09.csv",
+      "@type": "File",
+      "name": "subtel-fixed-connections-commune-2026m09",
+      "encodingFormat": "text/csv",
+      "contentSize": "75095"
+    },
+    {
+      "@id": "data/subtel_sector_series/source_manifest_2026_09.csv",
+      "@type": "File",
+      "name": "subtel-source-manifest-2026m09",
+      "encodingFormat": "text/csv",
+      "contentSize": "815"
+    },
+    {
+      "@id": "data/fixed_infrastructure_2026/source_alignment_qa_2026_09.csv",
+      "@type": "File",
+      "name": "subtel-commune-alignment-2026m09",
+      "encodingFormat": "text/csv",
+      "contentSize": "3192"
+    },
+    {
+      "@id": "data/fixed_infrastructure_2026/source_row_mapping_2026_09.csv",
+      "@type": "File",
+      "name": "subtel-commune-source-mapping-2026m09",
+      "encodingFormat": "text/csv",
+      "contentSize": "82860"
+    },
+    {
+      "@id": "data/subtel_sector_series/market_dynamics_comparisons_2024_2026.csv",
+      "@type": "File",
+      "name": "subtel-market-comparisons",
+      "encodingFormat": "text/csv",
+      "contentSize": "24162"
     }
   ]
 }
