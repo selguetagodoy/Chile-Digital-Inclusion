@@ -280,10 +280,38 @@ function rankedRows() {
   return master.map(d => ({...d,_v:filteredValue(d)})).filter(d=>d._v!==null)
     .sort((a,b)=> (descending ? d3.descending(a._v,b._v):d3.ascending(a._v,b._v)) || String(a.comuna_nombre).localeCompare(String(b.comuna_nombre),'es'));
 }
+function shortRegion(name) {
+  const x=String(name??'');
+  if (/Libertador General Bernardo/i.test(x)) return "O’Higgins";
+  if (/Ays[eé]n del General/i.test(x)) return "Aysén";
+  if (/Magallanes y de la Ant/i.test(x)) return "Magallanes";
+  if (/Metropolitana de Santiago/i.test(x)) return "Metropolitana";
+  return x;
+}
+function setupMapViews() {
+  const header=document.querySelector('#map')?.previousElementSibling;
+  if(!header)return;
+  const views=[
+    ['Chile continental',[[-56.2,-76],[-17.3,-66]],4],
+    ['Norte',[[-29.5,-72],[-17.3,-67]],7],
+    ['Centro',[[-36,-73],[-29,-69]],8],
+    ['RM / Gran Santiago',[[-33.67,-70.93],[-33.28,-70.42]],11],
+    ['Sur',[[-44,-75],[-36,-70]],7],
+    ['Austral',[[-56.2,-76],[-43.5,-66]],7],
+    ['Rapa Nui',[[-27.22,-109.48],[-27.03,-109.23]],12],
+    ['Juan Fernández',[[-33.82,-79.02],[-33.55,-78.7]],11]
+  ];
+  const group=document.createElement('div');group.className='map-views';group.setAttribute('role','group');group.setAttribute('aria-label','Encuadre geográfico');
+  views.forEach(([label,bounds,maxZoom],i)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',String(i===0));
+    b.addEventListener('click',()=>{map.fitBounds(bounds,{maxZoom,padding:[12,12]});group.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});group.append(b);
+  });header.append(group);
+  map.fitBounds(views[0][1],{maxZoom:4,padding:[12,12]});
+}
 function setupFilters() {
   const region=document.getElementById('region-filter');
   const opts=[...new Map(master.map(d=>[String(d.region),d.region_nombre])).entries()].sort((a,b)=>a[1].localeCompare(b[1],'es'));
-  for(const [value,name] of opts) region.add(new Option(name,value));
+  for(const [value,name] of opts) region.add(new Option(shortRegion(name),value));
   const dl=document.getElementById('communes-list');
   for(const d of master) {const o=document.createElement('option');o.value=d.comuna_nombre;dl.append(o);}
   const refresh=()=>{renderMap(window.__geojson);renderRanking();if(selectedCommuneCode!==null)updateDetail(selectedCommuneCode);renderComparison();};
@@ -409,6 +437,7 @@ function renderRanking() {
   const limit=document.getElementById('rank-limit').value;
   const rows=limit==='all'?all:all.slice(0,Number(limit));
   const order=document.getElementById('rank-order').value;
+  const maxValue=d3.max(all,d=>d._v)||0;
   document.getElementById('ranking-title').textContent=order==='desc'?'Mayor valor':order==='asc'?'Menor valor':spec.higherConcern?'Mayor presión observada':'Menor desempeño / disponibilidad';
   document.getElementById('ranking-subtitle').textContent=spec.label;
   const region = document.getElementById('region-filter').value;
@@ -419,8 +448,8 @@ function renderRanking() {
   document.getElementById('ranking-body').innerHTML = rows.map((d, i) => `
     <tr data-code="${d.comuna}" tabindex="0" aria-label="Ver ficha de ${escapeFinanceText(d.comuna_nombre)}">
       <td>${i + 1}</td>
-      <td>${d.comuna_nombre}<br><small>${d.region_nombre}</small></td>
-      <td class="value-cell">${formatValue(d._v, spec)}${selectedIndicator.startsWith('ookla_') ? '<br><small>'+formatInt(observedTests(d))+' tests</small>' : ''}</td>
+      <td>${escapeFinanceText(d.comuna_nombre)}<br><small>${escapeFinanceText(shortRegion(d.region_nombre))}</small></td>
+      <td class="value-cell">${formatValue(d._v, spec)}${selectedIndicator.startsWith('ookla_') ? '<br><small>'+formatInt(observedTests(d))+' tests</small>' : ''}${maxValue>0&&d._v>=0?'<span class="ranking-bar" aria-hidden="true"><i style="width:'+Math.min(100,100*d._v/maxValue)+'%"></i></span>':''}</td>
     </tr>
   `).join('') || '<tr><td colspan="3">No hay comunas con datos válidos para los filtros seleccionados.</td></tr>';
 
@@ -547,6 +576,7 @@ function renderComparison() {
   const delta=va===null||vb===null?null:va-vb;
   const deltaSpec={...spec,unit:spec.unit==='%'?' pp':spec.unit===' de 4'?' operadores':spec.unit};
   add('Diferencia A − B',delta===null?'N/D':(delta>0?'+':'')+formatValue(delta,deltaSpec),delta===null?'Datos insuficientes para comparar.':'Diferencia absoluta en la unidad del indicador.');
+  if(delta!==null&&vb>0) {const relative=delta/vb*100;add('Diferencia relativa A / B',(relative>0?'+':'')+formatValue(relative,{digits:1,unit:'%'}),'Base de comparación: comuna B.');}
 }
 
 function setupSearch() {
@@ -577,6 +607,7 @@ async function init() {
     setupFinanceFilter();
     renderFinancials();
     renderMap(geojson);
+    setupMapViews();
     renderRanking();
     const first = master.find(d => d.comuna_nombre === 'Santiago') || master[0];
     if (first) { selectedCommuneCode=Number(first.comuna); updateDetail(selectedCommuneCode); }
