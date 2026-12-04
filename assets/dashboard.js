@@ -1,6 +1,15 @@
 const MASTER_INTEGRATED = 'data/communal_master/chile_digital_inclusion_communes_2026_integrated.csv';
 const MASTER_BASE = 'data/communal_master/chile_digital_inclusion_communes_2026.csv';
 const GEO_URL = 'geo/chile_communes.geojson';
+async function loadGeo() {
+  if (document.querySelector('meta[name="techscope-geo-gzip"]') && typeof DecompressionStream==='function') {
+    try {
+      const r=await fetch(GEO_URL+'.gz');
+      if(r.ok&&r.body) return await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();
+    } catch(e) { console.warn('GeoJSON comprimido no disponible; se utiliza el original.'); }
+  }
+  return d3.json(GEO_URL);
+}
 const SECTOR_URL = 'data/subtel_sector_2026/sector_snapshot_2026q3.csv';
 const AGE_USE_URL = 'data/subtel_longitudinal/subtel_internet_use_by_age_2025.csv';
 const FINANCE_URL = 'data/economics/telecom_financials_2024_2026.csv';
@@ -529,54 +538,65 @@ function populateIndicatorSelect() {
   });
 }
 
-function setupComparison() {
-  const detail = document.querySelector('.panel.detail');
-  if (!detail || document.getElementById('territorial-comparison')) return;
-  const section = document.createElement('section');
-  section.className='panel detail';
-  section.id='territorial-comparison';
-  section.style.marginTop='18px';
-  section.innerHTML='<h2>Comparador territorial</h2><p>Selecciona dos comunas para comparar el mismo indicador y período. La comparación admite comunas de regiones distintas; respeta el mínimo de tests, no el filtro regional del mapa.</p><div class="toolbar-group"><div><label for="compare-a">Comuna A</label><select id="compare-a"></select></div><div><label for="compare-b">Comuna B</label><select id="compare-b"></select></div><div><button id="compare-current" type="button">Usar comuna seleccionada como A</button></div></div><p id="comparison-status" class="status" aria-live="polite"></p><div id="comparison-result" class="detail-grid"></div>';
-  detail.after(section);
-  const rows = [...master].sort((a,b)=>String(a.comuna_nombre).localeCompare(String(b.comuna_nombre),'es'));
-  for (const id of ['compare-a','compare-b']) {
-    const select=document.getElementById(id);
-    select.add(new Option('Seleccionar comuna',''));
-    for(const d of rows) select.add(new Option(d.comuna_nombre+' · '+d.region_nombre,String(Number(d.comuna))));
-    select.addEventListener('change',renderComparison);
+function referenceValue(rows, key) {
+  // Averages are explicitly of eligible communes; never compare national totals with a commune.
+  const valid=rows.map(d=>({d,v:sampleValue(d,key)})).filter(x=>x.v!==null);
+  if(!valid.length)return {value:null,n:0,tests:null,method:'Sin datos válidos'};
+  if(key.startsWith('ookla_')){
+    const total=d3.sum(valid,x=>observedTests(x.d,key));
+    return {value:total?d3.sum(valid,x=>x.v*observedTests(x.d,key))/total:null,n:valid.length,tests:total,method:'Media ponderada por tests de las comunas elegibles'};
   }
+  return {value:d3.mean(valid,x=>x.v),n:valid.length,tests:null,method:'Media simple de comunas elegibles (no tasa de hogares ni total país)'};
+}
+const compareIds=['compare-a','compare-b','compare-c'];
+function comparisonRows(){
+  return compareIds.map(id=>byCode.get(Number(document.getElementById(id)?.value))).filter(Boolean);
+}
+function comparisonState(){
+  const p=new URLSearchParams();
+  p.set('indicador',selectedIndicator);
+  for(const [id,key] of [['region-filter','region'],['tests-filter','tests'],['quarter-filter','trimestre'],['rank-order','orden']])p.set(key,document.getElementById(id).value);
+  compareIds.forEach((id,i)=>{const value=document.getElementById(id)?.value;if(value)p.set('comuna'+(i+1),value);});
+  return p;
+}
+function restoreComparisonState(){
+  const p=new URLSearchParams(location.search);
+  if(!p.has('indicador')&&!p.has('comuna1'))return;
+  const set=(id,key)=>{const el=document.getElementById(id),v=p.get(key);if(v!==null&&[...el.options].some(o=>o.value===v))el.value=v;};
+  set('quarter-filter','trimestre');set('tests-filter','tests');set('region-filter','region');set('rank-order','orden');
+  if(Object.hasOwn(indicators,p.get('indicador'))){selectedIndicator=p.get('indicador');document.getElementById('indicator').value=selectedIndicator;const q=selectedIndicator.match(/\d{4}q[1-4]$/);if(q)document.getElementById('quarter-filter').value=q[0];}
+  compareIds.forEach((id,i)=>set(id,'comuna'+(i+1)));
+  renderMap(window.__geojson);renderRanking();if(selectedCommuneCode!==null)updateDetail(selectedCommuneCode);
+}
+function setupComparison() {
+  const detail=document.querySelector('.panel.detail');
+  if(!detail||document.getElementById('territorial-comparison'))return;
+  const section=document.createElement('section');section.className='panel detail';section.id='territorial-comparison';
+  section.innerHTML='<h2>Comparador territorial</h2><p>Compara hasta tres comunas con el mismo indicador y período. El comparador respeta el mínimo de tests, no el filtro regional del mapa. Las referencias se calculan sobre comunas elegibles.</p><div class="toolbar-group">'+compareIds.map((id,i)=>'<div><label for="'+id+'">Comuna '+String.fromCharCode(65+i)+(i===2?' (opcional)':'')+'</label><select id="'+id+'"></select></div>').join('')+'</div><div class="quick-actions"><button id="compare-current" type="button">Usar comuna seleccionada como A</button><button id="compare-share" type="button">Copiar enlace de comparación</button><button id="compare-export" type="button">Descargar comparación CSV</button></div><p id="comparison-status" class="status" aria-live="polite"></p><div id="comparison-result" class="detail-grid"></div><p id="comparison-feedback" role="status"></p>';
+  detail.after(section);
+  const rows=[...master].sort((a,b)=>String(a.comuna_nombre).localeCompare(String(b.comuna_nombre),'es'));
+  for(const id of compareIds){const el=document.getElementById(id);el.add(new Option('Seleccionar comuna',''));for(const d of rows)el.add(new Option(d.comuna_nombre+' · '+shortRegion(d.region_nombre),String(Number(d.comuna))));el.addEventListener('change',renderComparison);}
   document.getElementById('compare-a').value=String(selectedCommuneCode??'');
-  document.getElementById('compare-current').addEventListener('click',()=>{
-    document.getElementById('compare-a').value=String(selectedCommuneCode??'');
-    renderComparison();
-  });
-  renderComparison();
+  document.getElementById('compare-current').onclick=()=>{document.getElementById('compare-a').value=String(selectedCommuneCode??'');renderComparison();};
+  document.getElementById('compare-share').onclick=async()=>{const u=new URL(location.href);for(const [k,v] of comparisonState())u.searchParams.set(k,v);u.hash='territorial-comparison';try{await navigator.clipboard.writeText(u.href);document.getElementById('comparison-feedback').textContent='Enlace copiado.';}catch{document.getElementById('comparison-feedback').textContent=u.href;}};
+  document.getElementById('compare-export').onclick=()=>{const rows=comparisonRows();if(!rows.length)return;const ref=referenceValue(master,selectedIndicator);const spec=indicators[selectedIndicator];const data=rows.map(d=>{const v=sampleValue(d,selectedIndicator),reg=referenceValue(master.filter(x=>x.region===d.region),selectedIndicator);return {comuna:String(d.comuna).padStart(5,'0'),nombre:d.comuna_nombre,indicador:selectedIndicator,unidad:spec.unit,valor:v??'',tests:observedTests(d)??'',min_tests:document.getElementById('tests-filter').value,referencia_comunal_chile:ref.value??'',comunas_referencia:ref.n,metodo:ref.method,referencia_comunal_regional:reg.value??'',comunas_referencia_regional:reg.n};});const url=URL.createObjectURL(new Blob(['\uFEFF'+d3.csvFormat(data)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='comparacion_'+selectedIndicator+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  restoreComparisonState();renderComparison();
 }
 function renderComparison() {
-  const result=document.getElementById('comparison-result');
-  if(!result)return;
-  const status=document.getElementById('comparison-status');
-  const a=byCode.get(Number(document.getElementById('compare-a').value));
-  const b=byCode.get(Number(document.getElementById('compare-b').value));
-  result.replaceChildren();
-  const spec=indicators[selectedIndicator];
+  const result=document.getElementById('comparison-result');if(!result)return;
+  const status=document.getElementById('comparison-status'),rows=comparisonRows(),spec=indicators[selectedIndicator];result.replaceChildren();
   status.textContent=spec.label;
-  if(!a||!b){status.textContent+=' · Selecciona dos comunas.';return;}
-  if(Number(a.comuna)===Number(b.comuna)){status.textContent+=' · Selecciona dos comunas diferentes.';return;}
-  const va=sampleValue(a,selectedIndicator), vb=sampleValue(b,selectedIndicator);
-  const add=(label,value,note)=>{
-    const div=document.createElement('div');div.className='detail-item';
-    const l=document.createElement('span');l.textContent=label;
-    const v=document.createElement('strong');v.textContent=value;
-    div.append(l,v);
-    if(note){const n=document.createElement('small');n.textContent=note;div.append(n);}
-    result.append(div);
-  };
-  for(const [d,v] of [[a,va],[b,vb]]) add(d.comuna_nombre+' · '+d.region_nombre,formatValue(v,spec),selectedIndicator.startsWith('ookla_')?formatInt(observedTests(d))+' tests observados':'');
-  const delta=va===null||vb===null?null:va-vb;
+  const validSelection=rows.length>=2&&new Set(rows.map(d=>Number(d.comuna))).size===rows.length;
+  document.getElementById('compare-export').disabled=!validSelection;
+  if(!validSelection){status.textContent+=' · Selecciona dos o tres comunas distintas.';return;}
+  const ref=referenceValue(master,selectedIndicator);
   const deltaSpec={...spec,unit:spec.unit==='%'?' pp':spec.unit===' de 4'?' operadores':spec.unit};
-  add('Diferencia A − B',delta===null?'N/D':(delta>0?'+':'')+formatValue(delta,deltaSpec),delta===null?'Datos insuficientes para comparar.':'Diferencia absoluta en la unidad del indicador.');
-  if(delta!==null&&vb>0) {const relative=delta/vb*100;add('Diferencia relativa A / B',(relative>0?'+':'')+formatValue(relative,{digits:1,unit:'%'}),'Base de comparación: comuna B.');}
+  const delta=(a,b)=>a===null||b===null?'N/D':(a-b>0?'+':'')+formatValue(a-b,deltaSpec);
+  const add=(label,value,note)=>{const div=document.createElement('div');div.className='detail-item';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;div.append(l,v);if(note){const n=document.createElement('small');n.textContent=note;div.append(n);}result.append(div);};
+  add('Referencia comunal Chile',formatValue(ref.value,spec),ref.method+' · '+ref.n+' comunas'+(ref.tests!==null?' · '+formatInt(ref.tests)+' tests':''));
+  const vals=rows.map(d=>sampleValue(d,selectedIndicator));
+  rows.forEach((d,i)=>{const region=referenceValue(master.filter(x=>x.region===d.region),selectedIndicator);add(d.comuna_nombre+' · '+shortRegion(d.region_nombre),formatValue(vals[i],spec),(selectedIndicator.startsWith('ookla_')?formatInt(observedTests(d))+' tests · ':'')+'vs. ref. Chile: '+delta(vals[i],ref.value)+' · vs. ref. regional: '+delta(vals[i],region.value));});
+  for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){const v=vals[i],b=vals[j];add('Diferencia '+String.fromCharCode(65+i)+' − '+String.fromCharCode(65+j),delta(v,b),v!==null&&b!==null&&b!==0?'Relativa sobre '+String.fromCharCode(65+j)+': '+((v-b)/b>0?'+':'')+formatValue(100*(v-b)/b,{digits:1,unit:'%'}):'Diferencia relativa no calculable.');}
 }
 
 function setupSearch() {
@@ -591,7 +611,7 @@ function setupSearch() {
 
 async function init() {
   try {
-    const [rows, geojson, sectorRows, ageRows, financialRows] = await Promise.all([loadMaster(), d3.json(GEO_URL), loadSector(), loadAgeUse(), loadFinancials()]);
+    const [rows, geojson, sectorRows, ageRows, financialRows] = await Promise.all([loadMaster(), loadGeo(), loadSector(), loadAgeUse(), loadFinancials()]);
     master = rows;
     sector = sectorRows;
     ageUse = ageRows;
