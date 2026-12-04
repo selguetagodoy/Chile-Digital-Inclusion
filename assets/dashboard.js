@@ -37,11 +37,12 @@ let ageUse = [];
 let financials = [];
 let byCode = new Map();
 let geoLayer;
-let selectedIndicator = 'hogares_sin_internet_pct';
+let selectedIndicator = 'ookla_mobile_download_mbps_2026q3';
 let selectedCommuneCode = null;
 let legend;
 
 function n(v) {
+  if (v === null || v === undefined || String(v).trim() === '') return null;
   const x = Number(v);
   return Number.isFinite(x) ? x : null;
 }
@@ -55,12 +56,12 @@ function pct(num, den) {
 }
 
 function formatValue(value, spec = indicators[selectedIndicator]) {
-  if (value === null || value === undefined || Number.isNaN(Number(value))) return 'N/D';
+  if (n(value) === null) return 'N/D';
   return `${Number(value).toLocaleString('es-CL', { minimumFractionDigits: spec.digits, maximumFractionDigits: spec.digits })}${spec.unit}`;
 }
 
 function formatInt(value) {
-  if (value === null || value === undefined || Number.isNaN(Number(value))) return 'N/D';
+  if (n(value) === null) return 'N/D';
   return Math.round(Number(value)).toLocaleString('es-CL');
 }
 
@@ -247,9 +248,55 @@ function updateSectorKPIs() {
   document.getElementById('kpi-sector-rural-fixed').textContent = formatValue(sectorValue('fixed_household_penetration_rural'), { digits: 1, unit: '%' });
 }
 
-function indicatorValues() {
-  return master.map(d => n(d[selectedIndicator])).filter(v => v !== null);
+function filteredValue(d) {
+  if (!d) return null;
+  const region = document.getElementById('region-filter')?.value || '';
+  if (region && String(d.region) !== region) return null;
+  const match = selectedIndicator.match(/^ookla_(fixed|mobile)_.*_(2026q[123])$/);
+  if (match) {
+    const tests = n(d['ookla_'+match[1]+'_tests_'+match[2]]);
+    const threshold = Number(document.getElementById('tests-filter')?.value || 0);
+    if (tests === null || tests <= 0 || tests < threshold) return null;
+  }
+  return n(d[selectedIndicator]);
 }
+function indicatorValues() {
+  return master.map(filteredValue).filter(v => v !== null);
+}
+function rankedRows() {
+  const order = document.getElementById('rank-order')?.value || 'concern';
+  const descending = order === 'desc' || (order === 'concern' && indicators[selectedIndicator].higherConcern);
+  return master.map(d => ({...d,_v:filteredValue(d)})).filter(d=>d._v!==null)
+    .sort((a,b)=> (descending ? d3.descending(a._v,b._v):d3.ascending(a._v,b._v)) || String(a.comuna_nombre).localeCompare(String(b.comuna_nombre),'es'));
+}
+function setupFilters() {
+  const region=document.getElementById('region-filter');
+  const opts=[...new Map(master.map(d=>[String(d.region),d.region_nombre])).entries()].sort((a,b)=>a[1].localeCompare(b[1],'es'));
+  for(const [value,name] of opts) region.add(new Option(name,value));
+  const dl=document.getElementById('communes-list');
+  for(const d of master) {const o=document.createElement('option');o.value=d.comuna_nombre;dl.append(o);}
+  const refresh=()=>{renderMap(window.__geojson);renderRanking();if(selectedCommuneCode!==null)updateDetail(selectedCommuneCode);};
+  for(const id of ['region-filter','tests-filter','rank-order','rank-limit'])document.getElementById(id).addEventListener('change',refresh);
+  document.getElementById('quarter-filter').addEventListener('change',e=>{
+    if(!selectedIndicator.startsWith('ookla_'))selectedIndicator='ookla_mobile_download_mbps_2026q3';
+    selectedIndicator=selectedIndicator.replace(/2026q[123]$/,e.target.value);
+    document.getElementById('indicator').value=selectedIndicator;refresh();
+  });
+  document.querySelectorAll('[data-metric]').forEach(b=>b.addEventListener('click',()=>{
+    const q=document.getElementById('quarter-filter').value;
+    selectedIndicator=b.dataset.metric.replace(/2026q3$/,q);document.getElementById('indicator').value=selectedIndicator;refresh();
+  }));
+  document.getElementById('export-filtered').addEventListener('click',()=>{
+    const rows=rankedRows().map((d,i)=>({rank:i+1,commune_code:d.comuna,commune:d.comuna_nombre,region:d.region_nombre,indicator:selectedIndicator,value:d._v,unit:indicators[selectedIndicator].unit}));
+    if(!rows.length)return;
+    const a=document.createElement('a');const url=URL.createObjectURL(new Blob(['\uFEFF'+d3.csvFormat(rows)],{type:'text/csv;charset=utf-8'}));
+    a.href=url;a.download=selectedIndicator+'_filtrado.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+}
+for (const [key,spec] of Object.entries({...indicators})) if(key.endsWith('2026q3')) {
+  for(const q of [1,2]) indicators[key.replace('2026q3','2026q'+q)]={...spec,label:spec.label.replace('Q3 2026','Q'+q+' 2026')};
+}
+
 
 function makeScale() {
   const values = indicatorValues();
@@ -268,10 +315,11 @@ function updateLegend(scale) {
     const values = indicatorValues();
     const [min, max] = d3.extent(values);
     const spec = indicators[selectedIndicator];
-    const steps = d3.range(5).map(i => min + (max - min) * i / 4);
+    if (!values.length) { div.textContent = "Sin datos para los filtros"; return div; }
+    const steps = min === max ? [min] : d3.range(5).map(i => min + (max - min) * i / 4);
     div.innerHTML = `<strong>${spec.label}</strong>` + steps.map(v =>
       `<div class="legend-row"><span class="legend-swatch" style="background:${scale(v)}"></span><span>${formatValue(v, spec)}</span></div>`
-    ).join('');
+    ).join('') + '<div class="legend-row">Gris: N/D o fuera del filtro</div>';
     return div;
   };
   legend.addTo(map);
@@ -280,7 +328,7 @@ function updateLegend(scale) {
 function featureStyle(feature, scale) {
   const code = Number(feature.properties.commune_code);
   const row = byCode.get(code);
-  const value = row ? n(row[selectedIndicator]) : null;
+  const value = filteredValue(row);
   return {
     color: '#ffffff',
     weight: code === selectedCommuneCode ? 2.4 : 0.55,
@@ -330,16 +378,16 @@ function renderMap(geojson) {
 
 function renderRanking() {
   const spec = indicators[selectedIndicator];
-  const rows = master
-    .map(d => ({ ...d, _v: n(d[selectedIndicator]) }))
-    .filter(d => d._v !== null)
-    .sort((a, b) => spec.higherConcern ? d3.descending(a._v, b._v) : d3.ascending(a._v, b._v))
-    .slice(0, 15);
-
-  document.getElementById('ranking-title').textContent = spec.higherConcern ? 'Mayor presión observada' : 'Menor desempeño / disponibilidad';
-  document.getElementById('ranking-subtitle').textContent = spec.label;
+  const all=rankedRows();
+  const limit=document.getElementById('rank-limit').value;
+  const rows=limit==='all'?all:all.slice(0,Number(limit));
+  const order=document.getElementById('rank-order').value;
+  document.getElementById('ranking-title').textContent=order==='desc'?'Mayor valor':order==='asc'?'Menor valor':spec.higherConcern?'Mayor presión observada':'Menor desempeño / disponibilidad';
+  document.getElementById('ranking-subtitle').textContent=spec.label;
+  document.getElementById('filter-status').textContent=all.length+' comunas con datos válidos · '+rows.length+' en ranking';
+  document.getElementById('export-filtered').disabled=!all.length;
   document.getElementById('ranking-body').innerHTML = rows.map((d, i) => `
-    <tr data-code="${d.comuna}">
+    <tr data-code="${d.comuna}" tabindex="0" aria-label="Ver ficha de ${escapeFinanceText(d.comuna_nombre)}">
       <td>${i + 1}</td>
       <td>${d.comuna_nombre}<br><small>${d.region_nombre}</small></td>
       <td class="value-cell">${formatValue(d._v, spec)}</td>
@@ -348,6 +396,7 @@ function renderRanking() {
 
   document.querySelectorAll('#ranking-body tr').forEach(tr => {
     tr.addEventListener('click', () => focusCommune(Number(tr.dataset.code)));
+    tr.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){e.preventDefault();focusCommune(Number(tr.dataset.code));} });
   });
 }
 
@@ -364,10 +413,10 @@ function updateDetail(code) {
     ['Ruralidad', formatValue(n(d.hogares_rurales_pct), indicators.hogares_rurales_pct)],
     ['Mayores', formatValue(n(d.pct_hogares_con_mayores), indicators.pct_hogares_con_mayores)],
     ['Discapacidad', formatValue(n(d.pct_hogares_con_discapacidad), indicators.pct_hogares_con_discapacidad)],
-    ['Registros 4G', formatInt(d.mobile_4g_point_records_2025m03)],
-    ['Operadores 4G', formatValue(n(d.mobile_4g_operators_present_2025m03), indicators.mobile_4g_operators_present_2025m03)],
-    ['Registros 5G', formatInt(d.mobile_5g_point_records_2025m03)],
-    ['Operadores 5G', formatValue(n(d.mobile_5g_operators_present_2025m03), indicators.mobile_5g_operators_present_2025m03)],
+    ['Registros 4G · mar 2025', formatInt(d.mobile_4g_point_records_2025m03)],
+    ['Operadores 4G · mar 2025', formatValue(n(d.mobile_4g_operators_present_2025m03), indicators.mobile_4g_operators_present_2025m03)],
+    ['Registros 5G · mar 2025', formatInt(d.mobile_5g_point_records_2025m03)],
+    ['Operadores 5G · mar 2025', formatValue(n(d.mobile_5g_operators_present_2025m03), indicators.mobile_5g_operators_present_2025m03)],
     ['Aulas seleccionadas', formatInt(d.mineduc_aulas_selected_establishments_2025)],
     ['Aulas seleccionadas rurales', formatInt(d.mineduc_aulas_selected_rural_establishments_2025)],
     ['Aulas lista de espera', formatInt(d.mineduc_aulas_waitlist_establishments_2025)],
@@ -376,9 +425,8 @@ function updateDetail(code) {
     ['Conexiones fijas residenciales', formatInt(d.subtel_fixed_connections_residential_2026m09)],
     ['Operadores RedAcceso público', formatInt(d.fixed_access_public_operators_present)],
     ['Capas RedAcceso públicas', formatInt(d.fixed_access_public_layers_present)],
-    ['Trazado RedAcceso publicado', n(d.fixed_access_public_linework_length_km) === null ? 'N/D' : `${Number(d.fixed_access_public_linework_length_km).toLocaleString('es-CL', { maximumFractionDigits: 1 })} km`],
-    ['Ookla fijo', formatValue(n(d.ookla_fixed_download_mbps_2026q3), indicators.ookla_fixed_download_mbps_2026q3)],
-    ['Ookla móvil', formatValue(n(d.ookla_mobile_download_mbps_2026q3), indicators.ookla_mobile_download_mbps_2026q3)],
+    ['Ookla fijo · Q3 2026', formatValue(n(d.ookla_fixed_download_mbps_2026q3), indicators.ookla_fixed_download_mbps_2026q3)],
+    ['Ookla móvil · Q3 2026', formatValue(n(d.ookla_mobile_download_mbps_2026q3), indicators.ookla_mobile_download_mbps_2026q3)],
     ['Tests fijo', formatInt(d.ookla_fixed_tests_2026q3)],
     ['Tests móvil', formatInt(d.ookla_mobile_tests_2026q3)],
   ];
@@ -410,6 +458,8 @@ function populateIndicatorSelect() {
   select.value = selectedIndicator;
   select.addEventListener('change', () => {
     selectedIndicator = select.value;
+    const q=selectedIndicator.match(/2026q[123]$/);
+    if(q)document.getElementById('quarter-filter').value=q[0];
     renderMap(window.__geojson);
     renderRanking();
   });
@@ -435,6 +485,7 @@ async function init() {
     byCode = new Map(master.map(d => [Number(d.comuna), d]));
     window.__geojson = geojson;
     populateIndicatorSelect();
+    setupFilters();
     setupSearch();
     updateKPIs();
     updateSectorKPIs();
