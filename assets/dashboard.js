@@ -315,6 +315,8 @@ function setupMapViews() {
     const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',String(i===0));
     b.addEventListener('click',()=>{map.fitBounds(bounds,{maxZoom,padding:[12,12]});group.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});group.append(b);
   });header.append(group);
+  const scaleRow=document.createElement('div');scaleRow.className='map-scale-control';scaleRow.innerHTML='<label for="map-scale">Escala cromática</label><select id="map-scale"><option value="quantile">Cuantiles nacionales</option><option value="continuous">Intervalos iguales</option></select>';
+  header.append(scaleRow);document.getElementById('map-scale').addEventListener('change',()=>renderMap(window.__geojson));renderMap(window.__geojson);
   map.fitBounds(views[0][1],{maxZoom:4,padding:[12,12]});
 }
 function setupFilters() {
@@ -325,6 +327,12 @@ function setupFilters() {
   for(const d of master) {const o=document.createElement('option');o.value=d.comuna_nombre;dl.append(o);}
   const refresh=()=>{renderMap(window.__geojson);renderRanking();if(selectedCommuneCode!==null)updateDetail(selectedCommuneCode);renderComparison();};
   for(const id of ['region-filter','tests-filter','rank-order','rank-limit'])document.getElementById(id).addEventListener('change',refresh);
+  region.addEventListener('change',()=>{
+    if(!region.value){map.fitBounds([[-56.2,-76],[-17.3,-66]],{maxZoom:4,padding:[12,12]});return;}
+    const layers=geoLayer.getLayers().filter(l=>String(byCode.get(Number(l.feature.properties.commune_code))?.region)===region.value);
+    if(layers.length)map.fitBounds(L.featureGroup(layers).getBounds(),{maxZoom:10,padding:[24,24]});
+    document.querySelectorAll('.map-views button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  });
   document.getElementById('quarter-filter').addEventListener('change',e=>{
     if(!selectedIndicator.startsWith('ookla_'))selectedIndicator='ookla_mobile_download_mbps_2026q3';
     selectedIndicator=selectedIndicator.replace(/2026q[123]$/,e.target.value);
@@ -353,51 +361,39 @@ function mapScaleValues() {
 function mapState(d) {
   const region = document.getElementById('region-filter')?.value || '';
   if (d && region && String(d.region) !== region) return 'excluded';
-  return sampleValue(d, selectedIndicator) === null ? 'missing' : 'valid';
+  if (!d || n(d[selectedIndicator])===null) return 'missing';
+  if (sampleValue(d, selectedIndicator)===null) return 'insufficient';
+  return 'valid';
 }
 function makeScale() {
-  const values = mapScaleValues();
-  const extent = d3.extent(values);
-  if (!Number.isFinite(extent[0])) return () => '#cfd5dc';
-  if (extent[0] === extent[1]) return () => '#517b93';
-  const spec = indicators[selectedIndicator];
-  const interpolator = spec.higherConcern ? d3.interpolateOrRd : d3.interpolateBlues;
-  return d3.scaleSequential(interpolator).domain(extent);
+  const values=mapScaleValues().sort(d3.ascending);
+  const [min,max]=d3.extent(values);
+  const colors=indicators[selectedIndicator].higherConcern?['#f6e4d9','#e6bda8','#d49172','#b96546','#8e3828']:['#e3f0ed','#b2d6ce','#7bb6ae','#368a86','#164e63'];
+  const mode=document.getElementById('map-scale')?.value||'quantile';
+  if(!values.length){const f=()=> '#aebbc2';f.entries=[];f.description='Sin datos';return f;}
+  if(min===max){const f=()=>colors[2];f.entries=[[min,max,colors[2]]];f.description='Valor constante';return f;}
+  const raw=mode==='continuous'?d3.range(1,5).map(i=>min+(max-min)*i/5):d3.range(1,5).map(i=>d3.quantileSorted(values,i/5));
+  const cuts=[...new Set(raw)].filter(v=>v>min&&v<max);
+  const palette=Array.from({length:cuts.length+1},(_,i)=>colors[Math.round(4*i/Math.max(1,cuts.length))]);
+  const f=d3.scaleThreshold(cuts,palette);
+  const edges=[min,...cuts,max];f.entries=palette.map((color,i)=>[edges[i],edges[i+1],color]);f.description=mode==='continuous'?'Intervalos de igual amplitud':'Cuantiles nacionales (empates agrupados)';
+  return f;
 }
-
 function updateLegend(scale) {
-  if (legend) legend.remove();
-  legend = L.control({ position: 'bottomright' });
-  legend.onAdd = function () {
-    const div = L.DomUtil.create('div', 'legend');
-    const values = mapScaleValues();
-    const [min, max] = d3.extent(values);
-    const spec = indicators[selectedIndicator];
-    const states = '<div class="legend-row"><span class="legend-swatch" style="background:#cfd5dc"></span>N/D o bajo mínimo de tests</div><div class="legend-row"><span class="legend-swatch" style="background:#f8f8f8;border:1px dashed #a6adb4"></span>Fuera de región</div><div class="legend-row"><span class="legend-swatch" style="background:white;border:2px solid #17324d"></span>Comuna seleccionada</div>';
-    if (!values.length) { div.innerHTML = "Sin datos para los filtros"+states; return div; }
-    const steps = min === max ? [min] : d3.range(5).map(i => min + (max - min) * i / 4);
-    div.innerHTML = `<strong>${spec.label}</strong>` + steps.map(v =>
-      `<div class="legend-row"><span class="legend-swatch" style="background:${scale(v)}"></span><span>${formatValue(v, spec)}</span></div>`
-    ).join('') + '<div class="legend-row">Escala nacional · mismo período y mínimo de tests</div>' + states;
-    return div;
+  if(legend)legend.remove();
+  legend=L.control({position:'bottomright'});
+  legend.onAdd=function(){
+    const div=L.DomUtil.create('div','legend');
+    const spec=indicators[selectedIndicator];
+    const states='<div class="legend-row"><span class="legend-swatch" style="background:#aebbc2"></span>Sin información</div><div class="legend-row"><span class="legend-swatch" style="background:#e1c6a6;border:1px dotted #98734c"></span>Muestra insuficiente</div><div class="legend-row"><span class="legend-swatch" style="background:#f8f8f8;border:1px dashed #a6adb4"></span>Fuera de región</div><div class="legend-row"><span class="legend-swatch" style="background:white;border:2px solid #101d30"></span>Comuna seleccionada</div>';
+    div.innerHTML='<strong>'+escapeFinanceText(spec.label)+'</strong>'+scale.entries.map(([lo,hi,color],i)=>'<div class="legend-row"><span class="legend-swatch" style="background:'+color+'"></span><span>'+formatValue(lo,spec)+(lo===hi?'':' – '+formatValue(hi,spec))+'</span></div>').join('')+'<div class="legend-row">'+scale.description+' · límites superiores exclusivos, salvo el último.</div>'+states;
+    L.DomEvent.disableClickPropagation(div);L.DomEvent.disableScrollPropagation(div);return div;
   };
   legend.addTo(map);
 }
-
 function featureStyle(feature, scale) {
-  const code = Number(feature.properties.commune_code);
-  const row = byCode.get(code);
-  const value = filteredValue(row);
-  const state = mapState(row);
-  const selected = code === selectedCommuneCode;
-  return {
-    color: selected ? '#17324d' : state === 'excluded' ? '#a6adb4' : '#ffffff',
-    weight: selected ? 3 : 0.7,
-    dashArray: state === 'excluded' && !selected ? '2 3' : null,
-    opacity: 1,
-    fillOpacity: state === 'excluded' ? 0.20 : 0.85,
-    fillColor: state === 'excluded' ? '#f8f8f8' : state === 'missing' ? '#cfd5dc' : scale(value),
-  };
+  const code=Number(feature.properties.commune_code),row=byCode.get(code),value=filteredValue(row),state=mapState(row),selected=code===selectedCommuneCode;
+  return {color:selected?'#101d30':state==='excluded'?'#a6adb4':state==='insufficient'?'#98734c':'#fffefa',weight:selected?2.5:state==='insufficient'?1:0.65,dashArray:state==='excluded'?'2 3':state==='insufficient'?'1 3':null,opacity:1,fillOpacity:state==='excluded'?0.20:0.9,fillColor:state==='excluded'?'#f8f8f8':state==='missing'?'#aebbc2':state==='insufficient'?'#e1c6a6':scale(value)};
 }
 
 function popupHTML(code) {
@@ -408,7 +404,7 @@ function popupHTML(code) {
     <strong>${d.comuna_nombre}</strong><br>
     ${d.region_nombre}<br><br>
     ${spec.label}: <strong>${formatValue(filteredValue(d), spec)}</strong><br>
-    ${mapState(d) === 'excluded' ? 'Fuera de la región seleccionada.<br>' : mapState(d) === 'missing' ? 'Sin dato o bajo el mínimo de tests.<br>' : ''}
+    ${mapState(d) === 'excluded' ? 'Fuera de la región seleccionada.<br>' : mapState(d) === 'missing' ? 'Sin información.<br>' : mapState(d)==='insufficient' ? 'Muestra insuficiente.<br>' : ''}
     ${selectedIndicator.startsWith('ookla_') ? 'Tests observados: '+formatInt(observedTests(d))+'<br>' : ''}
     Hogares: ${formatInt(d.hogares_total)}<br>
     Sin Internet: ${formatValue(n(d.hogares_sin_internet_pct), indicators.hogares_sin_internet_pct)}<br>
@@ -555,7 +551,7 @@ function comparisonRows(){
 function comparisonState(){
   const p=new URLSearchParams();
   p.set('indicador',selectedIndicator);
-  for(const [id,key] of [['region-filter','region'],['tests-filter','tests'],['quarter-filter','trimestre'],['rank-order','orden']])p.set(key,document.getElementById(id).value);
+  for(const [id,key] of [['region-filter','region'],['tests-filter','tests'],['quarter-filter','trimestre'],['rank-order','orden'],['map-scale','escala'],['rank-limit','filas']])p.set(key,document.getElementById(id).value);
   compareIds.forEach((id,i)=>{const value=document.getElementById(id)?.value;if(value)p.set('comuna'+(i+1),value);});
   return p;
 }
@@ -563,7 +559,7 @@ function restoreComparisonState(){
   const p=new URLSearchParams(location.search);
   if(!p.has('indicador')&&!p.has('comuna1'))return;
   const set=(id,key)=>{const el=document.getElementById(id),v=p.get(key);if(v!==null&&[...el.options].some(o=>o.value===v))el.value=v;};
-  set('quarter-filter','trimestre');set('tests-filter','tests');set('region-filter','region');set('rank-order','orden');
+  set('quarter-filter','trimestre');set('tests-filter','tests');set('region-filter','region');set('rank-order','orden');set('map-scale','escala');set('rank-limit','filas');
   if(Object.hasOwn(indicators,p.get('indicador'))){selectedIndicator=p.get('indicador');document.getElementById('indicator').value=selectedIndicator;const q=selectedIndicator.match(/\d{4}q[1-4]$/);if(q)document.getElementById('quarter-filter').value=q[0];}
   compareIds.forEach((id,i)=>set(id,'comuna'+(i+1)));
   renderMap(window.__geojson);renderRanking();if(selectedCommuneCode!==null)updateDetail(selectedCommuneCode);
@@ -572,19 +568,22 @@ function setupComparison() {
   const detail=document.querySelector('.panel.detail');
   if(!detail||document.getElementById('territorial-comparison'))return;
   const section=document.createElement('section');section.className='panel detail';section.id='territorial-comparison';
-  section.innerHTML='<h2>Comparador territorial</h2><p>Compara hasta tres comunas con el mismo indicador y período. El comparador respeta el mínimo de tests, no el filtro regional del mapa. Las referencias se calculan sobre comunas elegibles.</p><div class="toolbar-group">'+compareIds.map((id,i)=>'<div><label for="'+id+'">Comuna '+String.fromCharCode(65+i)+(i===2?' (opcional)':'')+'</label><select id="'+id+'"></select></div>').join('')+'</div><div class="quick-actions"><button id="compare-current" type="button">Usar comuna seleccionada como A</button><button id="compare-share" type="button">Copiar enlace de comparación</button><button id="compare-export" type="button">Descargar comparación CSV</button></div><p id="comparison-status" class="status" aria-live="polite"></p><div id="comparison-result" class="detail-grid"></div><p id="comparison-feedback" role="status"></p>';
+  section.innerHTML='<h2>Comparador territorial</h2><p>Compara hasta tres comunas con el mismo indicador y período. El comparador respeta el mínimo de tests, no el filtro regional del mapa. Las referencias se calculan sobre comunas elegibles.</p><div class="toolbar-group">'+compareIds.map((id,i)=>'<div><label for="'+id+'">Comuna '+String.fromCharCode(65+i)+(i===2?' (opcional)':'')+'</label><select id="'+id+'"></select></div>').join('')+'</div><div class="quick-actions"><button id="compare-current" type="button">Usar comuna seleccionada como A</button><button id="compare-share" type="button">Copiar enlace de comparación</button><button id="compare-export" type="button">Descargar comparación CSV</button></div><p id="comparison-status" class="status" aria-live="polite"></p><div id="comparison-visual" class="comparison-visual"></div><div id="comparison-result" class="detail-grid"></div><p id="comparison-feedback" role="status"></p>';
   detail.after(section);
   const rows=[...master].sort((a,b)=>String(a.comuna_nombre).localeCompare(String(b.comuna_nombre),'es'));
   for(const id of compareIds){const el=document.getElementById(id);el.add(new Option('Seleccionar comuna',''));for(const d of rows)el.add(new Option(d.comuna_nombre+' · '+shortRegion(d.region_nombre),String(Number(d.comuna))));el.addEventListener('change',renderComparison);}
   document.getElementById('compare-a').value=String(selectedCommuneCode??'');
+  const defaultB=master.find(d=>Number(d.comuna)===5101&&Number(d.comuna)!==selectedCommuneCode);
+  if(defaultB)document.getElementById('compare-b').value=String(Number(defaultB.comuna));
   document.getElementById('compare-current').onclick=()=>{document.getElementById('compare-a').value=String(selectedCommuneCode??'');renderComparison();};
-  document.getElementById('compare-share').onclick=async()=>{const u=new URL(location.href);for(const [k,v] of comparisonState())u.searchParams.set(k,v);u.hash='territorial-comparison';try{await navigator.clipboard.writeText(u.href);document.getElementById('comparison-feedback').textContent='Enlace copiado.';}catch{document.getElementById('comparison-feedback').textContent=u.href;}};
+  document.getElementById('compare-share').onclick=async()=>{const u=new URL(location.href);for(const k of ['comuna1','comuna2','comuna3'])u.searchParams.delete(k);for(const [k,v] of comparisonState())u.searchParams.set(k,v);u.hash='territorial-comparison';try{await navigator.clipboard.writeText(u.href);document.getElementById('comparison-feedback').textContent='Enlace copiado.';}catch{document.getElementById('comparison-feedback').textContent=u.href;}};
   document.getElementById('compare-export').onclick=()=>{const rows=comparisonRows();if(!rows.length)return;const ref=referenceValue(master,selectedIndicator);const spec=indicators[selectedIndicator];const data=rows.map(d=>{const v=sampleValue(d,selectedIndicator),reg=referenceValue(master.filter(x=>x.region===d.region),selectedIndicator);return {comuna:String(d.comuna).padStart(5,'0'),nombre:d.comuna_nombre,indicador:selectedIndicator,unidad:spec.unit,valor:v??'',tests:observedTests(d)??'',min_tests:document.getElementById('tests-filter').value,referencia_comunal_chile:ref.value??'',comunas_referencia:ref.n,metodo:ref.method,referencia_comunal_regional:reg.value??'',comunas_referencia_regional:reg.n};});const url=URL.createObjectURL(new Blob(['\uFEFF'+d3.csvFormat(data)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='comparacion_'+selectedIndicator+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
   restoreComparisonState();renderComparison();
 }
 function renderComparison() {
   const result=document.getElementById('comparison-result');if(!result)return;
   const status=document.getElementById('comparison-status'),rows=comparisonRows(),spec=indicators[selectedIndicator];result.replaceChildren();
+  document.getElementById('comparison-visual').replaceChildren();
   status.textContent=spec.label;
   const validSelection=rows.length>=2&&new Set(rows.map(d=>Number(d.comuna))).size===rows.length;
   document.getElementById('compare-export').disabled=!validSelection;
@@ -595,8 +594,28 @@ function renderComparison() {
   const add=(label,value,note)=>{const div=document.createElement('div');div.className='detail-item';const l=document.createElement('span');l.textContent=label;const v=document.createElement('strong');v.textContent=value;div.append(l,v);if(note){const n=document.createElement('small');n.textContent=note;div.append(n);}result.append(div);};
   add('Referencia comunal Chile',formatValue(ref.value,spec),ref.method+' · '+ref.n+' comunas'+(ref.tests!==null?' · '+formatInt(ref.tests)+' tests':''));
   const vals=rows.map(d=>sampleValue(d,selectedIndicator));
+  renderComparisonVisual(rows,vals,ref,spec);
   rows.forEach((d,i)=>{const region=referenceValue(master.filter(x=>x.region===d.region),selectedIndicator);add(d.comuna_nombre+' · '+shortRegion(d.region_nombre),formatValue(vals[i],spec),(selectedIndicator.startsWith('ookla_')?formatInt(observedTests(d))+' tests · ':'')+'vs. ref. Chile: '+delta(vals[i],ref.value)+' · vs. ref. regional: '+delta(vals[i],region.value));});
   for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){const v=vals[i],b=vals[j];add('Diferencia '+String.fromCharCode(65+i)+' − '+String.fromCharCode(65+j),delta(v,b),v!==null&&b!==null&&b!==0?'Relativa sobre '+String.fromCharCode(65+j)+': '+((v-b)/b>0?'+':'')+formatValue(100*(v-b)/b,{digits:1,unit:'%'}):'Diferencia relativa no calculable.');}
+}
+
+function renderComparisonVisual(rows,vals,ref,spec){
+  const el=document.getElementById('comparison-visual'),entries=rows.map((d,i)=>({name:d.comuna_nombre,value:vals[i],color:['#087e78','#49738c','#a8432b'][i]}));
+  const valid=entries.filter(d=>d.value!==null);
+  if(!valid.length)return;
+  const nums=valid.map(d=>d.value);if(ref.value!==null)nums.push(ref.value);
+  const lo=Math.min(0,...nums),hi=Math.max(0,...nums),span=hi-lo||1,position=v=>(v-lo)/span*100;
+  const title=document.createElement('h3');title.textContent='Posición relativa de las comunas';el.append(title);
+  const intro=document.createElement('p');intro.textContent='Referencia comunal Chile: '+formatValue(ref.value,spec)+' · '+ref.n+' comunas elegibles';el.append(intro);
+  for(const d of entries){
+    const line=document.createElement('div');line.className='compare-plot-row';
+    const label=document.createElement('span');label.textContent=d.name;
+    const track=document.createElement('div');track.className='compare-plot-track';track.setAttribute('aria-hidden','true');
+    if(d.value!==null){const bar=document.createElement('span');bar.className='compare-plot-bar';bar.style.left=Math.min(position(0),position(d.value))+'%';bar.style.width=Math.abs(position(d.value)-position(0))+'%';bar.style.background=d.color;track.append(bar);}
+    if(ref.value!==null){const mark=document.createElement('span');mark.className='compare-plot-ref';mark.style.left=position(ref.value)+'%';track.append(mark);}
+    const value=document.createElement('strong');value.textContent=formatValue(d.value,spec);line.append(label,track,value);el.append(line);
+  }
+  const key=document.createElement('p');key.className='compare-plot-key';key.textContent='Línea discontinua: referencia Chile. Eje desde '+formatValue(lo,spec)+' hasta '+formatValue(hi,spec)+'.';el.append(key);
 }
 
 function setupSearch() {
