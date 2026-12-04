@@ -309,10 +309,20 @@ for (const [key,spec] of Object.entries({...indicators})) if(key.endsWith('2026q
 }
 
 
+function mapScaleValues() {
+  // Keep the scale stable across regions for the same indicator, quarter and test threshold.
+  return master.map(d => sampleValue(d, selectedIndicator)).filter(v => v !== null);
+}
+function mapState(d) {
+  const region = document.getElementById('region-filter')?.value || '';
+  if (d && region && String(d.region) !== region) return 'excluded';
+  return sampleValue(d, selectedIndicator) === null ? 'missing' : 'valid';
+}
 function makeScale() {
-  const values = indicatorValues();
+  const values = mapScaleValues();
   const extent = d3.extent(values);
-  if (!Number.isFinite(extent[0]) || extent[0] === extent[1]) return () => '#d9dee5';
+  if (!Number.isFinite(extent[0])) return () => '#cfd5dc';
+  if (extent[0] === extent[1]) return () => '#517b93';
   const spec = indicators[selectedIndicator];
   const interpolator = spec.higherConcern ? d3.interpolateOrRd : d3.interpolateBlues;
   return d3.scaleSequential(interpolator).domain(extent);
@@ -323,14 +333,15 @@ function updateLegend(scale) {
   legend = L.control({ position: 'bottomright' });
   legend.onAdd = function () {
     const div = L.DomUtil.create('div', 'legend');
-    const values = indicatorValues();
+    const values = mapScaleValues();
     const [min, max] = d3.extent(values);
     const spec = indicators[selectedIndicator];
-    if (!values.length) { div.textContent = "Sin datos para los filtros"; return div; }
+    const states = '<div class="legend-row"><span class="legend-swatch" style="background:#cfd5dc"></span>N/D o bajo mínimo de tests</div><div class="legend-row"><span class="legend-swatch" style="background:#f8f8f8;border:1px dashed #a6adb4"></span>Fuera de región</div><div class="legend-row"><span class="legend-swatch" style="background:white;border:2px solid #17324d"></span>Comuna seleccionada</div>';
+    if (!values.length) { div.innerHTML = "Sin datos para los filtros"+states; return div; }
     const steps = min === max ? [min] : d3.range(5).map(i => min + (max - min) * i / 4);
     div.innerHTML = `<strong>${spec.label}</strong>` + steps.map(v =>
       `<div class="legend-row"><span class="legend-swatch" style="background:${scale(v)}"></span><span>${formatValue(v, spec)}</span></div>`
-    ).join('') + '<div class="legend-row">Gris: N/D o fuera del filtro</div>';
+    ).join('') + '<div class="legend-row">Escala nacional · mismo período y mínimo de tests</div>' + states;
     return div;
   };
   legend.addTo(map);
@@ -340,12 +351,15 @@ function featureStyle(feature, scale) {
   const code = Number(feature.properties.commune_code);
   const row = byCode.get(code);
   const value = filteredValue(row);
+  const state = mapState(row);
+  const selected = code === selectedCommuneCode;
   return {
-    color: '#ffffff',
-    weight: code === selectedCommuneCode ? 2.4 : 0.55,
+    color: selected ? '#17324d' : state === 'excluded' ? '#a6adb4' : '#ffffff',
+    weight: selected ? 3 : 0.7,
+    dashArray: state === 'excluded' && !selected ? '2 3' : null,
     opacity: 1,
-    fillOpacity: value === null ? 0.18 : 0.78,
-    fillColor: value === null ? '#cfd5dc' : scale(value),
+    fillOpacity: state === 'excluded' ? 0.20 : 0.85,
+    fillColor: state === 'excluded' ? '#f8f8f8' : state === 'missing' ? '#cfd5dc' : scale(value),
   };
 }
 
@@ -357,7 +371,7 @@ function popupHTML(code) {
     <strong>${d.comuna_nombre}</strong><br>
     ${d.region_nombre}<br><br>
     ${spec.label}: <strong>${formatValue(filteredValue(d), spec)}</strong><br>
-    ${filteredValue(d) === null ? 'Sin dato válido para los filtros seleccionados.<br>' : ''}
+    ${mapState(d) === 'excluded' ? 'Fuera de la región seleccionada.<br>' : mapState(d) === 'missing' ? 'Sin dato o bajo el mínimo de tests.<br>' : ''}
     ${selectedIndicator.startsWith('ookla_') ? 'Tests observados: '+formatInt(observedTests(d))+'<br>' : ''}
     Hogares: ${formatInt(d.hogares_total)}<br>
     Sin Internet: ${formatValue(n(d.hogares_sin_internet_pct), indicators.hogares_sin_internet_pct)}<br>
@@ -382,7 +396,7 @@ function renderMap(geojson) {
         updateDetail(code);
         geoLayer.setStyle(f => featureStyle(f, scale));
       });
-      layer.on('mouseover', () => layer.setStyle({ weight: 2 }));
+      layer.on('mouseover', () => layer.setStyle({ weight: code === selectedCommuneCode ? 3 : 2 }));
       layer.on('mouseout', () => geoLayer.resetStyle(layer));
     }
   }).addTo(map);
@@ -399,7 +413,8 @@ function renderRanking() {
   document.getElementById('ranking-subtitle').textContent=spec.label;
   const region = document.getElementById('region-filter').value;
   const universe = master.filter(d => !region || String(d.region) === region).length;
-  document.getElementById('filter-status').textContent=all.length+' de '+universe+' comunas con datos válidos · '+rows.length+' en ranking · '+(universe-all.length)+' sin dato válido o excluidas por filtro';
+  const excluded = master.length - universe;
+  document.getElementById('filter-status').textContent=all.length+' de '+universe+' comunas con datos válidos · '+rows.length+' en ranking · '+(universe-all.length)+' sin dato o bajo mínimo de tests'+(excluded?' · '+excluded+' fuera de región':'');
   document.getElementById('export-filtered').disabled=!all.length;
   document.getElementById('ranking-body').innerHTML = rows.map((d, i) => `
     <tr data-code="${d.comuna}" tabindex="0" aria-label="Ver ficha de ${escapeFinanceText(d.comuna_nombre)}">
