@@ -10,18 +10,26 @@ const month=p=>{const [y,m]=p.split('-').map(Number);return new Intl.DateTimeFor
 const sorted=rows=>[...rows].sort((a,b)=>a.period.localeCompare(b.period));
 
 // Standalone SVG/PNG: preserve the plotted geometry, inline computed chart styles and add provenance.
-function attachChartExport(el,svg,title,source,note){
+function attachChartExport(el,svg,title,source,note,options={}){
  const ns='http://www.w3.org/2000/svg',make=(tag,attrs={})=>{const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));return node;};
  const wrapText=(value,max=112)=>{const lines=[];let line='';for(const word of String(value||'').split(/\s+/)){if(line&&line.length+word.length+1>max){lines.push(line);line=word;}else line+=(line?' ':'')+word;}if(line)lines.push(line);return lines;};
  function build(){
   const vb=svg.viewBox.baseVal, width=1200, pad=48, chartW=width-pad*2, chartH=chartW*vb.height/vb.width;
   const titles=wrapText(title,64), notes=wrapText(note,118), sources=wrapText(source,118);
-  const top=76+titles.length*37, height=top+chartH+24+(notes.length+sources.length)*23+48;
+  const legend=options.legend||[], legendCols=2, legendRows=Math.ceil(legend.length/legendCols);
+  const legendTop=76+titles.length*37;
+  const top=legendTop+legendRows*30+(legendRows?10:0), height=top+chartH+24+(notes.length+sources.length)*23+48;
   const out=make('svg',{xmlns:ns,width,height,viewBox:'0 0 '+width+' '+height});
   out.append(make('rect',{width,height,fill:'#f7f6f2'}));
   const text=(str,x,y,size,color,weight='400')=>{const t=make('text',{x,y,'font-family':'Arial, sans-serif','font-size':size,fill:color,'font-weight':weight});t.textContent=str;out.append(t);};
   text('TECHSCOPE CHILE  /  OBSERVATORIO DE CONECTIVIDAD',pad,36,15,'#087e78','700');
   titles.forEach((line,i)=>text(line,pad,76+i*37,30,'#101d30','700'));
+  legend.forEach((item,i)=>{
+   const x=pad+(i%legendCols)*chartW/legendCols,y=legendTop+Math.floor(i/legendCols)*30;
+   const mark=make('line',{x1:x,x2:x+25,y1:y-5,y2:y-5,stroke:item.color,'stroke-width':3});
+   if(item.dash)mark.setAttribute('stroke-dasharray','5 4');
+   out.append(mark);text(item.name,x+35,y,18,'#101d30','600');
+  });
   const copy=svg.cloneNode(true);
   const original=[svg,...svg.querySelectorAll('*')],cloned=[copy,...copy.querySelectorAll('*')];
   const props=['fill','stroke','stroke-width','stroke-dasharray','stroke-linecap','stroke-linejoin','opacity','fill-opacity','stroke-opacity','font-size','font-weight','text-anchor','dominant-baseline'];
@@ -35,10 +43,12 @@ function attachChartExport(el,svg,title,source,note){
  const actions=document.createElement('div');actions.className='chart-export-actions';actions.setAttribute('role','group');actions.setAttribute('aria-label','Exportar gráfico');
  const feedback=document.createElement('span');feedback.setAttribute('role','status');
  const save=(blob,name)=>{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
- const stem='techscope-'+el.id.replace(/^trend-/,'');
+ const stem=options.stem||'techscope-'+el.id.replace(/^trend-/,'');
  for(const format of ['SVG','PNG']){const b=document.createElement('button');b.type='button';b.textContent='Descargar '+format;b.onclick=async()=>{b.disabled=true;feedback.textContent='';try{const {xml,width,height}=build(),blob=new Blob([xml],{type:'image/svg+xml;charset=utf-8'});if(format==='SVG'){save(blob,stem+'.svg');return;}const url=URL.createObjectURL(blob);try{const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});const canvas=document.createElement('canvas');canvas.width=Math.round(width*2);canvas.height=Math.round(height*2);const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!png)throw Error('PNG no disponible');save(png,stem+'.png');}finally{URL.revokeObjectURL(url);}}catch(err){feedback.textContent='No se pudo exportar el gráfico.';}finally{b.disabled=false;}};actions.append(b);}actions.append(feedback);el.append(actions);
 }
 
+window.TechScopeChartExport=attachChartExport;
+window.dispatchEvent(new Event('techscope-chart-export-ready'));
 const chart=(id,rows,series,options={})=>{
  const el=document.getElementById(id);el.replaceChildren();
  rows=sorted(rows);
