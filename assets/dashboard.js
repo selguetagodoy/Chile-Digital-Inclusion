@@ -630,7 +630,9 @@ function renderComparisonHistory(el,rows,spec){
   const values=series.flatMap(s=>s.values).filter(v=>v!==null&&Number.isFinite(v));
   if(!values.length)return;
   const box=document.createElement('section');box.className='compare-history';
+  const metric=spec.label.replace(/\s+Q[1-4]\s+\d{4}/,'');
   const heading=document.createElement('h3');heading.textContent='Trayectoria trimestral';box.append(heading);
+  const subtitle=document.createElement('p');subtitle.className='history-metric';subtitle.textContent=metric+' ('+spec.unit.trim()+')';box.append(subtitle);
   const note=document.createElement('p');note.textContent='Mismo indicador y mínimo de tests ('+document.getElementById('tests-filter').value+'). Cada trimestre tiene su propio universo de comunas elegibles; los segmentos ausentes no se interpolan.';box.append(note);
   const legend=document.createElement('div');legend.className='history-legend';
   for(const s of series){const item=document.createElement('span'),mark=document.createElement('i');mark.style.borderTop='3px '+(s.dash?'dashed':'solid')+' '+s.color;item.append(mark,document.createTextNode(s.name));legend.append(item);}box.append(legend);
@@ -650,6 +652,17 @@ function renderComparisonHistory(el,rows,spec){
   for(const name of ['Trimestre',...series.map(s=>s.name),'Comunas ref.']){const th=document.createElement('th');th.scope='col';th.textContent=name;head.append(th);}
   const body=table.createTBody();periods.forEach((p,i)=>{const tr=body.insertRow();for(const v of [p,...series.map(s=>formatValue(s.values[i],spec)),String(refs[i].n)])tr.insertCell().textContent=v;});
   const wrap=document.createElement('div');wrap.className='chart-data-scroll';wrap.append(table);detail.append(wrap);box.append(detail);el.append(box);
+  // Capture the same selected communes and threshold used in the rendered series.
+  const threshold=document.getElementById('tests-filter').value;
+  const exportTitle='Trayectoria trimestral · '+metric+' ('+spec.unit.trim()+')';
+  const exportNote=periods[0]+' — '+periods.at(-1)+' · Mínimo '+threshold+' tests por comuna y trimestre. Referencia Chile ponderada por tests de comunas elegibles; el universo varía por trimestre. Mediciones voluntarias, no representativas de toda la población.';
+  const attach=()=>{if(box.isConnected&&typeof window.TechScopeChartExport==='function'&&!box.querySelector('.chart-export-actions'))window.TechScopeChartExport(box,svg.node(),exportTitle,'Fuente: Ookla Open Data / maestro comunal integrado de TechScope Chile.',exportNote,{legend:series,stem:'techscope-trayectoria-'+base.replace(/_$/,'')});};
+  if(window.TechScopeChartExport)attach();else window.addEventListener('techscope-chart-export-ready',attach,{once:true});
+  const csv=document.createElement('button');csv.type='button';csv.className='history-csv';csv.textContent='Descargar trayectoria CSV';
+  csv.onclick=()=>{
+    const records=periods.flatMap((p,i)=>rows.map((row,j)=>({periodo:p,comuna:String(row.comuna).padStart(5,'0'),nombre:row.comuna_nombre,indicador:base+p,unidad:spec.unit.trim(),valor:series[j].values[i]??'',tests:observedTests(row,base+p)??'',min_tests:threshold,referencia_comunal_chile:refs[i].value??'',comunas_referencia:refs[i].n,tests_referencia:refs[i].tests??'',metodo_referencia:refs[i].method})));
+    const url=URL.createObjectURL(new Blob(['\uFEFF'+d3.csvFormat(records)],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='techscope-trayectoria.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };box.append(csv);
 }
 
 function setupSearch() {
